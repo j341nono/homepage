@@ -10,6 +10,10 @@ facts:
   value: First-year master’s student, Natural Language Processing Laboratory, Mathematical
     and Computer Science Program, Graduate School of Science and Engineering, Ehime
     University
+- label: Affiliation
+  value: Kaggle Dojo — 3rd Cohort
+- label: Affiliation
+  value: ASPIRE Organizing Team
 - label: Email
   value: nonomura[at]ai.cs.ehime-u.ac.jp
   private: true
