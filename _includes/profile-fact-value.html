@@ -1,0 +1,12 @@
+{%- if include.fact.list -%}
+  {%- assign entries = include.fact.value | newline_to_br | split: '<br />' -%}
+<ul class="profile-fact-list{% if include.fact.private %} no-select{% endif %}">
+  {%- for entry in entries %}
+  <li>{{ entry | strip | escape }}</li>
+  {%- endfor %}
+</ul>
+{%- elsif include.fact.private -%}
+<span class="no-select">{{ include.fact.value | escape | newline_to_br }}</span>
+{%- else -%}
+{{ include.fact.value | escape | newline_to_br }}
+{%- endif -%}

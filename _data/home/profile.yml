@@ -13,6 +13,7 @@ author_names:
 #   private: true にすると選択・コピーされにくくなり、ワードクラウドにも使われない
 facts:
   - label: 所属
+    list: true
     value: |-
       愛媛大学 大学院理工学研究科理工学専攻 数理情報プログラム 自然言語処理研究室 修士1年
       Kaggle Dojo 3期生

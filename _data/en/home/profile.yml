@@ -7,6 +7,7 @@ author_names:
 - Kanade Nonomura
 facts:
 - label: Affiliation
+  list: true
   value: |-
     First-year master’s student, Natural Language Processing Laboratory, Mathematical and Computer Science Program, Graduate School of Science and Engineering, Ehime University
     Kaggle Dojo — 3rd Cohort

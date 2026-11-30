@@ -26,7 +26,7 @@
     <dl class="profile-facts">
       {%- for fact in profile.facts %}
       <dt>{{ fact.label | escape }}</dt>
-      <dd>{% if fact.private %}<span class="no-select">{{ fact.value | escape | newline_to_br }}</span>{% else %}{{ fact.value | escape | newline_to_br }}{% endif %}</dd>
+      <dd>{% include profile-fact-value.html fact=fact %}</dd>
       {%- endfor %}
     </dl>
 
