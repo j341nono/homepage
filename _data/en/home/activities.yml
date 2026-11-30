@@ -142,6 +142,15 @@
 - title: Tech Events
   id: events
   items:
+  - title: KC3 Meet! Vol.06
+    period: November 2026
+    description: Gave a lightning talk titled “The Excitement of Computing with Words”
+      for the theme “飽きずに（秋）ずに続けられたこと” (things I kept doing without getting bored).
+    links:
+    - label: Site
+      url: https://nxtend.connpass.com/event/400260/
+    - label: Speaker Deck
+      url: https://speakerdeck.com/j341nono/lt-dot-v3
   - title: Kaigi Effect
     period: October 2026
     description: Participated in a Kaigi on Rails 2026 follow-up event organized by
