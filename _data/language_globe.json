@@ -3,7 +3,7 @@
  "terms": [
   {
    "term": "lt",
-   "score": 5.9755,
+   "score": 6.5342,
    "scale": 1.0,
    "category": "events",
    "section": "events",
@@ -32,7 +32,7 @@
   {
    "term": "kaigi",
    "score": 5.2551,
-   "scale": 0.8902,
+   "scale": 0.8262,
    "category": "events",
    "section": "events",
    "link": {
@@ -70,7 +70,7 @@
   {
    "term": "分離",
    "score": 5.2551,
-   "scale": 0.8902,
+   "scale": 0.8262,
    "category": "research",
    "section": "publications",
    "link": {
@@ -107,7 +107,7 @@
   {
    "term": "多言語文埋め込み",
    "score": 5.2551,
-   "scale": 0.8902,
+   "scale": 0.8262,
    "category": "research",
    "section": "publications",
    "link": {
@@ -145,7 +145,7 @@
   {
    "term": "大規模言語モデル",
    "score": 5.2551,
-   "scale": 0.8902,
+   "scale": 0.8262,
    "category": "research",
    "section": "publications",
    "link": {
@@ -178,9 +178,47 @@
    "related": []
   },
   {
+   "term": "登壇",
+   "score": 5.2551,
+   "scale": 0.8262,
+   "category": "events",
+   "section": "events",
+   "link": {
+    "page": "home",
+    "hash": "events"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "lt",
+    "題目",
+    "検証",
+    "devfest"
+   ]
+  },
+  {
+   "term": "題目",
+   "score": 5.2551,
+   "scale": 0.8262,
+   "category": "events",
+   "section": "events",
+   "link": {
+    "page": "home",
+    "hash": "events"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "lt",
+    "登壇",
+    "検証",
+    "devfest"
+   ]
+  },
+  {
    "term": "chrome",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -206,7 +244,7 @@
   {
    "term": "embeddings",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -249,7 +287,7 @@
   {
    "term": "hotate",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -276,7 +314,7 @@
   {
    "term": "language",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -316,7 +354,7 @@
   {
    "term": "multilingual",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -356,7 +394,7 @@
   {
    "term": "rails",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "events",
    "section": "events",
    "link": {
@@ -378,7 +416,7 @@
   {
    "term": "ruby",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "events",
    "section": "events",
    "link": {
@@ -405,7 +443,7 @@
   {
    "term": "sentence",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -445,7 +483,7 @@
   {
    "term": "web",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -477,7 +515,7 @@
   {
    "term": "アンバサダー",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "events",
    "section": "events",
    "link": {
@@ -504,14 +542,13 @@
    ],
    "concepts": [],
    "related": [
-    "主催",
-    "テックカンファレンス"
+    "主催"
    ]
   },
   {
    "term": "スカラシップ",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "events",
    "section": "events",
    "link": {
@@ -542,7 +579,7 @@
   {
    "term": "ブクスペ",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -564,7 +601,7 @@
   {
    "term": "ブックマーク",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -600,7 +637,7 @@
   {
    "term": "主催",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "events",
    "section": "events",
    "link": {
@@ -632,7 +669,7 @@
   {
    "term": "作品",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -648,7 +685,7 @@
   {
    "term": "判定",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -672,14 +709,13 @@
    "concepts": [],
    "related": [
     "解析",
-    "言語処理",
-    "デスクトップ"
+    "言語処理"
    ]
   },
   {
    "term": "宇宙空間",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -698,7 +734,7 @@
   {
    "term": "意味要素",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -732,7 +768,7 @@
   {
    "term": "拡張機能",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -751,7 +787,7 @@
   {
    "term": "検証",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "events",
    "section": "events",
    "link": {
@@ -776,33 +812,14 @@
    "related": [
     "lt",
     "kaigi",
-    "rails",
-    "登壇"
-   ]
-  },
-  {
-   "term": "登壇",
-   "score": 4.2398,
-   "scale": 0.7071,
-   "category": "events",
-   "section": "events",
-   "link": {
-    "page": "home",
-    "hash": "events"
-   },
-   "variants": [],
-   "concepts": [],
-   "related": [
-    "lt",
-    "題目",
-    "検証",
-    "devfest"
+    "登壇",
+    "題目"
    ]
   },
   {
    "term": "相談",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -833,7 +850,7 @@
   {
    "term": "解析",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -869,7 +886,7 @@
   {
    "term": "言語処理",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -903,7 +920,7 @@
   {
    "term": "言語要素",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "research",
    "section": "publications",
    "link": {
@@ -936,7 +953,7 @@
   {
    "term": "課題",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -968,7 +985,7 @@
   {
    "term": "週間",
    "score": 4.2398,
-   "scale": 0.7071,
+   "scale": 0.6563,
    "category": "internships",
    "section": "internships",
    "link": {
@@ -998,28 +1015,9 @@
    ]
   },
   {
-   "term": "題目",
-   "score": 4.2398,
-   "scale": 0.7071,
-   "category": "events",
-   "section": "events",
-   "link": {
-    "page": "home",
-    "hash": "events"
-   },
-   "variants": [],
-   "concepts": [],
-   "related": [
-    "lt",
-    "登壇",
-    "検証",
-    "devfest"
-   ]
-  },
-  {
    "term": "ai",
    "score": 3.5533,
-   "scale": 0.5498,
+   "scale": 0.5102,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -1059,7 +1057,7 @@
   {
    "term": "hack",
    "score": 3.5533,
-   "scale": 0.5498,
+   "scale": 0.5102,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -1080,7 +1078,7 @@
   {
    "term": "検索",
    "score": 3.5533,
-   "scale": 0.5498,
+   "scale": 0.5102,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -1116,7 +1114,7 @@
   {
    "term": "総務省主催",
    "score": 3.5533,
-   "scale": 0.5498,
+   "scale": 0.5102,
    "category": "products",
    "section": "hackathons",
    "link": {
@@ -1326,9 +1324,9 @@
    ],
    "related": [
     "lt",
-    "検証",
     "登壇",
-    "題目"
+    "題目",
+    "検証"
    ]
   },
   {
@@ -1432,6 +1430,20 @@
     "multilingual",
     "sentence"
    ]
+  },
+  {
+   "term": "dojo",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "research",
+   "section": "profile",
+   "link": {
+    "page": "home",
+    "hash": "research"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": []
   },
   {
    "term": "effect",
@@ -1568,9 +1580,9 @@
    "concepts": [],
    "related": [
     "lt",
-    "検証",
     "登壇",
-    "題目"
+    "題目",
+    "検証"
    ]
   },
   {
@@ -1616,9 +1628,9 @@
    ],
    "related": [
     "lt",
-    "検証",
     "登壇",
-    "題目"
+    "題目",
+    "検証"
    ]
   },
   {
@@ -1678,6 +1690,20 @@
    ]
   },
   {
+   "term": "kaggle",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "research",
+   "section": "profile",
+   "link": {
+    "page": "home",
+    "hash": "research"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": []
+  },
+  {
    "term": "meaning",
    "score": 2.5041,
    "scale": 0.0,
@@ -1720,6 +1746,24 @@
    ]
   },
   {
+   "term": "meet",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "events",
+   "section": "events",
+   "link": {
+    "page": "home",
+    "hash": "events"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "lt",
+    "登壇",
+    "題目"
+   ]
+  },
+  {
    "term": "meetup",
    "score": 2.5041,
    "scale": 0.0,
@@ -1746,9 +1790,9 @@
    "concepts": [],
    "related": [
     "lt",
-    "検証",
     "登壇",
-    "題目"
+    "題目",
+    "検証"
    ]
   },
   {
@@ -1872,9 +1916,9 @@
    ],
    "related": [
     "lt",
-    "検証",
     "登壇",
-    "題目"
+    "題目",
+    "検証"
    ]
   },
   {
@@ -2600,41 +2644,35 @@
    ]
   },
   {
-   "term": "オフライン",
+   "term": "インカレサークル",
    "score": 2.5041,
    "scale": 0.0,
-   "category": "products",
-   "section": "hackathons",
+   "category": "misc",
+   "section": "organizing",
    "link": {
     "page": "home",
-    "hash": "hackathons"
+    "hash": "organizing"
    },
    "variants": [],
    "concepts": [],
    "related": [
-    "chrome",
-    "ブクスペ",
-    "ブックマーク",
-    "宇宙空間"
+    "エンジニア"
    ]
   },
   {
-   "term": "オンライン予選",
+   "term": "エンジニア",
    "score": 2.5041,
    "scale": 0.0,
-   "category": "products",
-   "section": "hackathons",
+   "category": "misc",
+   "section": "organizing",
    "link": {
     "page": "home",
-    "hash": "hackathons"
+    "hash": "organizing"
    },
    "variants": [],
    "concepts": [],
    "related": [
-    "chrome",
-    "ブクスペ",
-    "ブックマーク",
-    "宇宙空間"
+    "インカレサークル"
    ]
   },
   {
@@ -2658,9 +2696,9 @@
    ],
    "related": [
     "lt",
-    "検証",
     "登壇",
-    "題目"
+    "題目",
+    "検証"
    ]
   },
   {
@@ -2846,20 +2884,6 @@
    ]
   },
   {
-   "term": "ソフトウェア",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "research",
-   "section": "profile",
-   "link": {
-    "page": "home",
-    "hash": "research"
-   },
-   "variants": [],
-   "concepts": [],
-   "related": []
-  },
-  {
    "term": "ソフトウェア開発合宿",
    "score": 2.5041,
    "scale": 0.0,
@@ -2961,66 +2985,6 @@
     "plain language"
    ],
    "related": []
-  },
-  {
-   "term": "テックカンファレンス",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "events",
-   "section": "events",
-   "link": {
-    "page": "home",
-    "hash": "events"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "tech conference"
-    },
-    {
-     "lang": "zh",
-     "text": "技术大会"
-    },
-    {
-     "lang": "ko",
-     "text": "테크 컨퍼런스"
-    }
-   ],
-   "concepts": [],
-   "related": [
-    "アンバサダー",
-    "主催"
-   ]
-  },
-  {
-   "term": "デスクトップ",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "home",
-    "hash": "hackathons"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "desktop"
-    },
-    {
-     "lang": "zh",
-     "text": "桌面"
-    },
-    {
-     "lang": "ko",
-     "text": "데스크톱"
-    }
-   ],
-   "concepts": [],
-   "related": [
-    "判定",
-    "解析"
-   ]
   }
  ]
 }
