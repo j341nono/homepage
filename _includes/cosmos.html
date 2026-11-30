@@ -62,7 +62,7 @@
         <p>{{ profile.bio | escape }}</p>
         <dl class="xmb-facts">
           {%- for fact in profile.facts %}
-          <div><dt>{{ fact.label | escape }}</dt><dd>{% if fact.private %}<span class="no-select">{{ fact.value | escape }}</span>{% else %}{{ fact.value | escape }}{% endif %}</dd></div>
+          <div><dt>{{ fact.label | escape }}</dt><dd>{% if fact.private %}<span class="no-select">{{ fact.value | escape | newline_to_br }}</span>{% else %}{{ fact.value | escape | newline_to_br }}{% endif %}</dd></div>
           {%- endfor %}
         </dl>
         <p class="xmb-links">{% include portfolio-links.html links=profile.links %}</p>
@@ -75,7 +75,7 @@
       <div class="xmb-item-face" tabindex="-1">
         <span class="xmb-item-icon">{% include cosmos-icon.html name=fact_icon %}</span>
         <span class="xmb-item-text">
-          <span class="xmb-item-title">{% if fact.private %}<span class="no-select">{{ fact.value | escape }}</span>{% else %}{{ fact.value | escape }}{% endif %}</span>
+          <span class="xmb-item-title">{% if fact.private %}<span class="no-select">{{ fact.value | escape | newline_to_br }}</span>{% else %}{{ fact.value | escape | newline_to_br }}{% endif %}</span>
           <span class="xmb-item-sub">{{ fact.label | escape }}</span>
         </span>
       </div>

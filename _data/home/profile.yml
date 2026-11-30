@@ -13,11 +13,10 @@ author_names:
 #   private: true にすると選択・コピーされにくくなり、ワードクラウドにも使われない
 facts:
   - label: 所属
-    value: 愛媛大学 大学院理工学研究科理工学専攻 数理情報プログラム 自然言語処理研究室 修士1年
-  - label: 所属
-    value: Kaggle Dojo 3期生
-  - label: 所属
-    value: ASPIRE 運営チーム
+    value: |-
+      愛媛大学 大学院理工学研究科理工学専攻 数理情報プログラム 自然言語処理研究室 修士1年
+      Kaggle Dojo 3期生
+      ASPIRE 運営チーム
   - label: Email
     value: nonomura[at]ai.cs.ehime-u.ac.jp
     private: true
