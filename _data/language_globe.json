@@ -216,6 +216,82 @@
    ]
   },
   {
+   "term": "ai",
+   "score": 4.4042,
+   "scale": 0.6866,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [
+    {
+     "lang": "ja",
+     "text": "人工知能"
+    },
+    {
+     "lang": "en",
+     "text": "artificial intelligence"
+    },
+    {
+     "lang": "zh",
+     "text": "人工智能"
+    },
+    {
+     "lang": "ko",
+     "text": "인공지능"
+    },
+    {
+     "lang": "fr",
+     "text": "IA"
+    }
+   ],
+   "concepts": [],
+   "related": [
+    "検索",
+    "あいまい",
+    "ごみサポ",
+    "ごみ分別"
+   ]
+  },
+  {
+   "term": "検索",
+   "score": 4.4042,
+   "scale": 0.6866,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [
+    {
+     "lang": "en",
+     "text": "search"
+    },
+    {
+     "lang": "en",
+     "text": "retrieval"
+    },
+    {
+     "lang": "zh",
+     "text": "检索"
+    },
+    {
+     "lang": "ko",
+     "text": "검색"
+    }
+   ],
+   "concepts": [],
+   "related": [
+    "ai",
+    "あいまい",
+    "ごみサポ",
+    "ごみ分別"
+   ]
+  },
+  {
    "term": "chrome",
    "score": 4.2398,
    "scale": 0.6563,
@@ -513,6 +589,98 @@
    ]
   },
   {
+   "term": "あいまい",
+   "score": 4.2398,
+   "scale": 0.6563,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [
+    {
+     "lang": "en",
+     "text": "fuzzy"
+    },
+    {
+     "lang": "zh",
+     "text": "模糊"
+    },
+    {
+     "lang": "ko",
+     "text": "모호한"
+    }
+   ],
+   "concepts": [
+    "fuzzy search"
+   ],
+   "related": [
+    "検索",
+    "ごみサポ",
+    "ごみ分別",
+    "対応"
+   ]
+  },
+  {
+   "term": "ごみサポ",
+   "score": 4.2398,
+   "scale": 0.6563,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "products",
+    "hash": "product-3"
+   },
+   "variants": [],
+   "concepts": [
+    "waste sorting assistant",
+    "あいまい検索"
+   ],
+   "related": [
+    "検索",
+    "あいまい",
+    "ごみ分別",
+    "対応"
+   ]
+  },
+  {
+   "term": "ごみ分別",
+   "score": 4.2398,
+   "scale": 0.6563,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [
+    {
+     "lang": "en",
+     "text": "waste sorting"
+    },
+    {
+     "lang": "zh",
+     "text": "垃圾分类"
+    },
+    {
+     "lang": "ko",
+     "text": "분리수거"
+    },
+    {
+     "lang": "de",
+     "text": "Mülltrennung"
+    }
+   ],
+   "concepts": [],
+   "related": [
+    "検索",
+    "あいまい",
+    "ごみサポ",
+    "対応"
+   ]
+  },
+  {
    "term": "アンバサダー",
    "score": 4.2398,
    "scale": 0.6563,
@@ -542,8 +710,7 @@
    ],
    "concepts": [],
    "related": [
-    "主催",
-    "テックカンファレンス"
+    "主催"
    ]
   },
   {
@@ -733,6 +900,25 @@
    ]
   },
   {
+   "term": "対応",
+   "score": 4.2398,
+   "scale": 0.6563,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "検索",
+    "あいまい",
+    "ごみサポ",
+    "ごみ分別"
+   ]
+  },
+  {
    "term": "意味要素",
    "score": 4.2398,
    "scale": 0.6563,
@@ -844,8 +1030,8 @@
    "concepts": [],
    "related": [
     "ai",
-    "hack",
-    "検索"
+    "検索",
+    "hack"
    ]
   },
   {
@@ -1016,46 +1202,6 @@
    ]
   },
   {
-   "term": "ai",
-   "score": 3.5533,
-   "scale": 0.5102,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "home",
-    "hash": "hackathons"
-   },
-   "variants": [
-    {
-     "lang": "ja",
-     "text": "人工知能"
-    },
-    {
-     "lang": "en",
-     "text": "artificial intelligence"
-    },
-    {
-     "lang": "zh",
-     "text": "人工智能"
-    },
-    {
-     "lang": "ko",
-     "text": "인공지능"
-    },
-    {
-     "lang": "fr",
-     "text": "IA"
-    }
-   ],
-   "concepts": [],
-   "related": [
-    "検索",
-    "相談",
-    "週間",
-    "hack"
-   ]
-  },
-  {
    "term": "hack",
    "score": 3.5533,
    "scale": 0.5102,
@@ -1070,46 +1216,10 @@
     "hackathon"
    ],
    "related": [
-    "chrome",
-    "ブクスペ",
-    "ブックマーク",
-    "宇宙空間"
-   ]
-  },
-  {
-   "term": "検索",
-   "score": 3.5533,
-   "scale": 0.5102,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "home",
-    "hash": "hackathons"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "search"
-    },
-    {
-     "lang": "en",
-     "text": "retrieval"
-    },
-    {
-     "lang": "zh",
-     "text": "检索"
-    },
-    {
-     "lang": "ko",
-     "text": "검색"
-    }
-   ],
-   "concepts": [],
-   "related": [
     "ai",
-    "相談",
-    "週間",
-    "hack"
+    "検索",
+    "chrome",
+    "ブクスペ"
    ]
   },
   {
@@ -1529,9 +1639,9 @@
    ],
    "concepts": [],
    "related": [
-    "週間",
     "ai",
     "検索",
+    "週間",
     "ml"
    ]
   },
@@ -1761,8 +1871,7 @@
    "related": [
     "lt",
     "登壇",
-    "題目",
-    "テーマ"
+    "題目"
    ]
   },
   {
@@ -1863,9 +1972,9 @@
    ],
    "concepts": [],
    "related": [
-    "週間",
     "ai",
     "検索",
+    "週間",
     "engineer"
    ]
   },
@@ -2503,14 +2612,14 @@
     "LINEヤフー"
    ],
    "related": [
-    "週間",
     "ai",
     "検索",
+    "週間",
     "engineer"
    ]
   },
   {
-   "term": "あいまい",
+   "term": "えひめ",
    "score": 2.5041,
    "scale": 0.0,
    "category": "products",
@@ -2518,81 +2627,11 @@
    "link": {
     "page": "home",
     "hash": "hackathons"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "fuzzy"
-    },
-    {
-     "lang": "zh",
-     "text": "模糊"
-    },
-    {
-     "lang": "ko",
-     "text": "모호한"
-    }
-   ],
-   "concepts": [
-    "fuzzy search"
-   ],
-   "related": [
-    "検索",
-    "ごみサポ",
-    "ごみ分別"
-   ]
-  },
-  {
-   "term": "ごみサポ",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "products",
-    "hash": "product-3"
    },
    "variants": [],
-   "concepts": [
-    "waste sorting assistant",
-    "あいまい検索"
-   ],
-   "related": [
-    "検索",
-    "あいまい",
-    "ごみ分別"
-   ]
-  },
-  {
-   "term": "ごみ分別",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "home",
-    "hash": "hackathons"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "waste sorting"
-    },
-    {
-     "lang": "zh",
-     "text": "垃圾分类"
-    },
-    {
-     "lang": "ko",
-     "text": "분리수거"
-    },
-    {
-     "lang": "de",
-     "text": "Mülltrennung"
-    }
-   ],
    "concepts": [],
    "related": [
+    "ai",
     "検索",
     "あいまい",
     "ごみサポ"
@@ -2955,55 +2994,6 @@
     "plain language"
    ],
    "related": []
-  },
-  {
-   "term": "テックカンファレンス",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "events",
-   "section": "events",
-   "link": {
-    "page": "home",
-    "hash": "events"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "tech conference"
-    },
-    {
-     "lang": "zh",
-     "text": "技术大会"
-    },
-    {
-     "lang": "ko",
-     "text": "테크 컨퍼런스"
-    }
-   ],
-   "concepts": [],
-   "related": [
-    "アンバサダー",
-    "主催"
-   ]
-  },
-  {
-   "term": "テーマ",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "events",
-   "section": "events",
-   "link": {
-    "page": "home",
-    "hash": "events"
-   },
-   "variants": [],
-   "concepts": [],
-   "related": [
-    "lt",
-    "登壇",
-    "題目",
-    "meet"
-   ]
   }
  ]
 }
