@@ -542,7 +542,8 @@
    ],
    "concepts": [],
    "related": [
-    "主催"
+    "主催",
+    "テックカンファレンス"
    ]
   },
   {
@@ -1760,7 +1761,8 @@
    "related": [
     "lt",
     "登壇",
-    "題目"
+    "題目",
+    "テーマ"
    ]
   },
   {
@@ -2644,38 +2646,6 @@
    ]
   },
   {
-   "term": "インカレサークル",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "misc",
-   "section": "organizing",
-   "link": {
-    "page": "home",
-    "hash": "organizing"
-   },
-   "variants": [],
-   "concepts": [],
-   "related": [
-    "エンジニア"
-   ]
-  },
-  {
-   "term": "エンジニア",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "misc",
-   "section": "organizing",
-   "link": {
-    "page": "home",
-    "hash": "organizing"
-   },
-   "variants": [],
-   "concepts": [],
-   "related": [
-    "インカレサークル"
-   ]
-  },
-  {
    "term": "カッコ",
    "score": 2.5041,
    "scale": 0.0,
@@ -2985,6 +2955,55 @@
     "plain language"
    ],
    "related": []
+  },
+  {
+   "term": "テックカンファレンス",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "events",
+   "section": "events",
+   "link": {
+    "page": "home",
+    "hash": "events"
+   },
+   "variants": [
+    {
+     "lang": "en",
+     "text": "tech conference"
+    },
+    {
+     "lang": "zh",
+     "text": "技术大会"
+    },
+    {
+     "lang": "ko",
+     "text": "테크 컨퍼런스"
+    }
+   ],
+   "concepts": [],
+   "related": [
+    "アンバサダー",
+    "主催"
+   ]
+  },
+  {
+   "term": "テーマ",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "events",
+   "section": "events",
+   "link": {
+    "page": "home",
+    "hash": "events"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "lt",
+    "登壇",
+    "題目",
+    "meet"
+   ]
   }
  ]
 }
