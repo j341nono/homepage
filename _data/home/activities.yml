@@ -40,6 +40,15 @@
         - label: Site
           url: https://yans.anlp.jp/entry/yans2025hackathon
 
+    - title: 愛媛県知事杯 えひめ AI 地域課題解決コンテスト
+      category: ソフトウェア開発
+      description: あいまいな検索に対応したごみ分別アプリ「ごみサポ」で本選進出
+      links:
+        - label: GitHub
+          url: https://github.com/nlp-pbl-2026/garbage-app
+        - label: ProtoPedia
+          url: https://protopedia.net/prototype/9582
+
     - title: ヒーローズリーグ2026
       category: ソフトウェア開発
       period: 2026年

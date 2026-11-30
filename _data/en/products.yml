@@ -86,7 +86,8 @@
   role: Team project
   description: An agentic waste-sorting app that handles ambiguous queries. It rephrases
     queries, retrieves information from a waste-sorting database using RAG, and asks
-    follow-up questions based on confidence.
+    follow-up questions based on confidence. Selected for the final round of the Ehime
+    Governor’s Cup — Ehime AI Regional Problem-Solving Contest.
   event:
     name: U-22 Programming Contest 2026
     url: https://u22procon.com/
