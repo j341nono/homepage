@@ -43,6 +43,7 @@
     - title: 愛媛県知事杯 えひめ AI 地域課題解決コンテスト
       category: ソフトウェア開発
       description: あいまいな検索に対応したごみ分別アプリ「ごみサポ」で本選進出
+      award: プレゼン発表は1位
       links:
         - label: GitHub
           url: https://github.com/nlp-pbl-2026/garbage-app
@@ -173,6 +174,7 @@
 
 - title: 技術イベント
   id: events
+  collapsed: true
   items:
     - title: KC3 Meet! Vol.06
       period: 2026年11月
@@ -289,32 +291,9 @@
         - label: Site
           url: https://www.pref.ehime.jp/site/chuyo/147431.html
 
-- title: 受賞等
+- title: 資格・学業成績
   id: achievements
   items:
-    - title: 総務省主催 全国型CTFコンテスト 2026
-      stats:
-        - 全国オフライン：10位
-        - 松山会場：2位
-
-    - title: HACK SONIC 2026 秋 2位
-      stats:
-        - 第2位（事前審査を通過した11組中）
-
-    - title: 【技育CAMP2026】ハッカソン Vol.4 最優秀賞
-      stats:
-        - 順位：1 / 14
-        - 賞金：30,000円
-
-    - title: 【技育CAMP2026】ハッカソン Vol.2 サポーターズ賞
-      stats:
-        - 順位：5 / 12
-        - 賞金：5,000円
-
-    - title: 情報処理学会第88回全国大会 学生奨励賞（March 2026）
-      stats:
-        - セッション内の受賞枠：2 / 7（28.6%）
-
     - title: 愛媛大学工学部工学科応用情報工学コース優秀学生（3年次）
 
     - title: 応用情報技術者試験 合格

@@ -31,15 +31,15 @@ bundle exec jekyll serve
 
 ## Collapsible Home sections
 
-Home sections start expanded. Their heading buttons hide or show each section
-independently, using `_includes/section-heading.html` and `assets/js/site.js`.
-Labels are translated in `_data/locales.yml`. Without JavaScript, all content
-stays visible and the buttons stay hidden. Hash links and Language Globe links
-reopen their destination section. Expansion state resets on page load.
+Home sections have independent heading buttons. OSS contributions and Tech
+Events start collapsed when JavaScript is available. Hash links and Language
+Globe links reopen their destination section, and expansion state resets on
+page load. The hackathon section shows entries with an `award` first and keeps
+the other entries in a native disclosure that starts closed.
 
 Conference attendance is stored separately in the Tech Events section's
-`attendance` list in both activity data files. Standard and Cosmos pages display
-it in a native disclosure that starts closed, including without JavaScript.
+`attendance` list in both activity data files. Home displays it in a native
+disclosure that starts closed, including without JavaScript.
 
 ## OSS contributions
 

@@ -135,6 +135,7 @@
   document.querySelectorAll("[data-section-toggle]").forEach(function (button) {
     var content = document.getElementById(button.getAttribute("aria-controls"));
     if (!content) return;
+    var visibleLabel = button.querySelector("[data-section-toggle-label]");
 
     function setExpanded(expanded) {
       var label = expanded ? button.dataset.collapseLabel : button.dataset.expandLabel;
@@ -142,11 +143,13 @@
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
       button.setAttribute("aria-label", button.dataset.sectionTitle + ": " + label);
       button.setAttribute("title", label);
+      if (visibleLabel) visibleLabel.textContent = label;
     }
 
     button.addEventListener("click", function () {
       setExpanded(button.getAttribute("aria-expanded") !== "true");
     });
+    setExpanded(!button.hasAttribute("data-start-collapsed"));
     button.hidden = false;
 
     // 見出し全体をクリックしても開閉する。キーボード操作は従来どおりボタンで行い、

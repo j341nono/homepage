@@ -24,6 +24,7 @@
     category: Software Development
     description: Selected for the final round with Gomisapo, a waste-sorting app that
       supports ambiguous search queries.
+    award: 1st place for the presentation
     links:
     - label: GitHub
       url: https://github.com/nlp-pbl-2026/garbage-app
@@ -148,6 +149,7 @@
       url: https://www.soumu.go.jp/menu_news/s-news/01cyber01_02000001_00302.html
 - title: Tech Events
   id: events
+  collapsed: true
   items:
   - title: KC3 Meet! Vol.06
     period: November 2026
@@ -258,28 +260,9 @@
     links:
     - label: Site
       url: https://www.pref.ehime.jp/site/chuyo/147431.html
-- title: Achievements
+- title: Certifications & Academic Honors
   id: achievements
   items:
-  - title: MIC-organized National CTF Contest 2026
-    stats:
-    - 'Nationwide (in-person): 10th'
-    - 'Matsuyama venue: 2nd'
-  - title: HACK SONIC 2026 Autumn — 2nd Place
-    stats:
-    - 2nd place among 11 entries selected through preliminary screening
-  - title: Geek CAMP 2026 Hackathon Vol. 4 — Grand Prize
-    stats:
-    - 'Rank: 1 / 14'
-    - 'Prize: JPY 30,000'
-  - title: Geek CAMP 2026 Hackathon Vol. 2 — Supporterz Award
-    stats:
-    - 'Rank: 5 / 12'
-    - 'Prize: JPY 5,000'
-  - title: Student Encouragement Award, 88th National Convention of the Information
-      Processing Society of Japan (March 2026)
-    stats:
-    - 'Award recipients in session: 2 / 7 (28.6%)'
   - title: Outstanding Third-Year Student, Applied Information Engineering Course,
       Faculty of Engineering, Ehime University
   - title: Passed the Applied Information Technology Engineer Examination

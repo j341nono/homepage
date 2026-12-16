@@ -109,14 +109,20 @@
 {% capture fallback_section_id %}activity-{{ forloop.index }}{% endcapture %}
 {% assign section_id = section.id | default: fallback_section_id %}
 <section data-collapsible-section aria-labelledby="{{ section_id | escape }}">
-{% include section-heading.html id=section_id title=section.title %}
+{% include section-heading.html id=section_id title=section.title collapsed=section.collapsed %}
 <div id="{{ section_id | escape }}-content">
-{%- if section.grouped %}
-  {%- assign groups = section.items | group_by: 'category' %}
-  {%- for group in groups %}
-<h3 class="portfolio-subsection-title">{{ group.name | escape }}</h3>
-{% include activity-list.html items=group.items %}
-  {%- endfor %}
+{%- if section.id == 'hackathons' %}
+  {%- assign awarded_items = section.items | where_exp: 'item', 'item.award' %}
+  {%- assign other_items = section.items | where_exp: 'item', 'item.award == nil' %}
+  {% include activity-groups.html items=awarded_items %}
+  {%- if other_items.size > 0 %}
+  <details class="conference-attendance">
+    <summary>{{ ui.other_hackathons | escape }} ({{ other_items.size }})</summary>
+    {% include activity-groups.html items=other_items %}
+  </details>
+  {%- endif %}
+{%- elsif section.grouped %}
+  {% include activity-groups.html items=section.items %}
 {%- else %}
 {% include activity-list.html items=section.items %}
 {%- endif %}

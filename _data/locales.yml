@@ -1,5 +1,6 @@
 ja:
   conference_attendance: カンファレンス聴講参加
+  other_hackathons: その他のハッカソン・コンテストを表示
   collapse_section: 閉じる
   expand_section: 開く
   oss:
@@ -34,7 +35,7 @@ ja:
       products: 開発・ハッカソン
       events: 技術イベント
       internships: インターン
-      achievements: 実績
+      achievements: 資格・学業成績
       misc: その他
   cosmos:
     tagline: 自然言語処理 / 埋め込み表現
@@ -53,6 +54,7 @@ ja:
       back: 戻る
 en:
   conference_attendance: Conference attendance
+  other_hackathons: Show other hackathons and competitions
   collapse_section: Collapse
   expand_section: Expand
   oss:
@@ -87,7 +89,7 @@ en:
       products: Development & hackathons
       events: Tech events
       internships: Internships
-      achievements: Achievements
+      achievements: Certifications & Academic Honors
       misc: Other
   cosmos:
     tagline: Natural Language Processing / Text Embeddings

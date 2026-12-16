@@ -1,0 +1,5 @@
+{%- assign activity_groups = include.items | group_by: 'category' %}
+{%- for group in activity_groups %}
+<h3 class="portfolio-subsection-title">{{ group.name | escape }}</h3>
+{% include activity-list.html items=group.items %}
+{%- endfor %}

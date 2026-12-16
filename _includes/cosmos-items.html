@@ -25,7 +25,7 @@
     <p>{{ item.description | escape }}</p>
     {%- endif %}
     {%- if item.award %}
-    <p class="xmb-award">★ {{ item.award | escape }}</p>
+    <p class="xmb-award{% if include.section_id == 'hackathons' %} xmb-award--competition{% endif %}">★ {{ item.award | escape }}</p>
     {%- endif %}
     {%- if item.stats %}
     <p class="xmb-chips">{% for stat in item.stats %}<span>{{ stat | escape }}</span>{% endfor %}</p>

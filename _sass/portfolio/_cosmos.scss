@@ -611,6 +611,10 @@
   color: var(--xmb-gold);
   font-weight: 700;
 
+  &.xmb-award--competition {
+    color: #ff8989;
+  }
+
   a,
   a:visited {
     color: inherit;

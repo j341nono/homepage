@@ -167,7 +167,7 @@
     {%- if section.grouped %}
       {%- assign groups = section.items | group_by: 'category' %}
       {%- for group in groups %}
-      {% include cosmos-items.html items=group.items icon=icon label=group.name %}
+      {% include cosmos-items.html items=group.items icon=icon label=group.name section_id=section_id %}
       {%- endfor %}
     {%- else %}
       {% include cosmos-items.html items=section.items icon=icon %}
