@@ -117,23 +117,23 @@
   {%- assign awarded_items = section.items | where_exp: 'item', 'item.award' %}
   {%- assign other_items = section.items | where_exp: 'item', 'item.award == nil' %}
   {% include activity-groups.html items=awarded_items %}
-  <details class="conference-attendance">
+  <details class="activity-disclosure">
     <summary>{{ ui.other_hackathons | escape }}</summary>
     {% include activity-groups.html items=other_items %}
-    {% include oss.html %}
-    {%- if tech_events %}
-    <section aria-labelledby="events">
-      <h3 class="portfolio-subsection-title" id="events">{{ tech_events.title | escape }}</h3>
-      {% include activity-list.html items=tech_events.items %}
-      {%- if tech_events.attendance %}
-      <details class="conference-attendance">
-        <summary>{{ ui.conference_attendance | escape }} ({{ tech_events.attendance.size }})</summary>
-        {% include activity-list.html items=tech_events.attendance %}
-      </details>
-      {%- endif %}
-    </section>
-    {%- endif %}
   </details>
+  {% include oss.html %}
+  {%- if tech_events %}
+  <details class="activity-disclosure">
+    <summary id="events">{{ tech_events.title | escape }}</summary>
+    {% include activity-list.html items=tech_events.items %}
+  </details>
+  {%- if tech_events.attendance %}
+  <details class="activity-disclosure">
+    <summary>{{ ui.conference_attendance | escape }}</summary>
+    {% include activity-list.html items=tech_events.attendance %}
+  </details>
+  {%- endif %}
+  {%- endif %}
 {%- elsif section.grouped %}
   {% include activity-groups.html items=section.items %}
 {%- else %}

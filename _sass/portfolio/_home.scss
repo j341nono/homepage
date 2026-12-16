@@ -280,10 +280,14 @@
 // ==================================================
 // 採択率・受賞率など
 // ==================================================
-.conference-attendance {
+.activity-disclosure {
   margin-top: 1.5rem;
 
-  summary {
+  & + & {
+    margin-top: 0.25rem;
+  }
+
+  > summary {
     width: fit-content;
     padding: 0.35rem 0;
     color: var(--muted);

@@ -32,9 +32,9 @@ bundle exec jekyll serve
 ## Collapsible Home sections
 
 Home sections have independent heading buttons. The hackathon section shows
-entries with an `award` first and groups its other entries, OSS contributions,
-and Tech Events in one native disclosure that starts closed. Hash links and
-Language Globe links reopen their destination.
+entries with an `award` first, followed by separate disclosures for other
+competitions, OSS contributions, Tech Events, and conference attendance.
+Each starts closed. Hash links and Language Globe links open their destination.
 
 Conference attendance is stored separately in the Tech Events section's
 `attendance` list in both activity data files. Home displays it in a native

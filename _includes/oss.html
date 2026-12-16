@@ -1,7 +1,7 @@
 {%- assign oss = site.data.oss -%}
-<section class="oss-section" aria-labelledby="oss">
-  <h3 class="portfolio-subsection-title" id="oss">{{ ui.oss.title | escape }}</h3>
+<details class="activity-disclosure oss-section">
+  <summary id="oss">{{ ui.oss.title | escape }}</summary>
   <ul class="portfolio-list">
     {% for project in oss.projects %}{% include oss-project.html project=project %}{% endfor %}
   </ul>
-</section>
+</details>
