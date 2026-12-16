@@ -250,9 +250,9 @@
    "concepts": [],
    "related": [
     "検索",
+    "hack",
     "あいまい",
-    "ごみサポ",
-    "ごみ分別"
+    "ごみサポ"
    ]
   },
   {
@@ -358,6 +358,27 @@
     "multilingual",
     "sentence",
     "bias"
+   ]
+  },
+  {
+   "term": "hack",
+   "score": 4.2398,
+   "scale": 0.6563,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [],
+   "concepts": [
+    "hackathon"
+   ],
+   "related": [
+    "ai",
+    "検索",
+    "chrome",
+    "ブクスペ"
    ]
   },
   {
@@ -582,10 +603,10 @@
    ],
    "concepts": [],
    "related": [
+    "総務省主催",
     "解析",
     "課題",
-    "総務省主催",
-    "flag"
+    "ctf"
    ]
   },
   {
@@ -1035,6 +1056,27 @@
    ]
   },
   {
+   "term": "総務省主催",
+   "score": 4.2398,
+   "scale": 0.6563,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [],
+   "concepts": [
+    "national CTF"
+   ],
+   "related": [
+    "web",
+    "解析",
+    "課題",
+    "ctf"
+   ]
+  },
+  {
    "term": "解析",
    "score": 4.2398,
    "scale": 0.6563,
@@ -1066,8 +1108,8 @@
    "related": [
     "web",
     "判定",
-    "課題",
-    "総務省主催"
+    "総務省主催",
+    "課題"
    ]
   },
   {
@@ -1164,9 +1206,9 @@
    "concepts": [],
    "related": [
     "web",
+    "総務省主催",
     "解析",
-    "言語処理",
-    "総務省主催"
+    "言語処理"
    ]
   },
   {
@@ -1199,48 +1241,6 @@
     "検索",
     "engineer",
     "ml"
-   ]
-  },
-  {
-   "term": "hack",
-   "score": 3.5533,
-   "scale": 0.5102,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "home",
-    "hash": "hackathons"
-   },
-   "variants": [],
-   "concepts": [
-    "hackathon"
-   ],
-   "related": [
-    "ai",
-    "検索",
-    "chrome",
-    "ブクスペ"
-   ]
-  },
-  {
-   "term": "総務省主催",
-   "score": 3.5533,
-   "scale": 0.5102,
-   "category": "products",
-   "section": "hackathons",
-   "link": {
-    "page": "home",
-    "hash": "hackathons"
-   },
-   "variants": [],
-   "concepts": [
-    "national CTF"
-   ],
-   "related": [
-    "web",
-    "解析",
-    "課題",
-    "flag"
    ]
   },
   {
@@ -1417,6 +1417,25 @@
     "language",
     "multilingual",
     "sentence"
+   ]
+  },
+  {
+   "term": "ctf",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "web",
+    "総務省主催",
+    "解析",
+    "課題"
    ]
   },
   {
@@ -1717,9 +1736,9 @@
    ],
    "related": [
     "web",
+    "総務省主催",
     "解析",
-    "課題",
-    "総務省主催"
+    "課題"
    ]
   },
   {
@@ -2274,8 +2293,7 @@
    ],
    "concepts": [],
    "related": [
-    "週間",
-    "テキスト埋め込みモデル"
+    "週間"
    ]
   },
   {
@@ -2407,6 +2425,25 @@
     "instructions",
     "models",
     "optimizing"
+   ]
+  },
+  {
+   "term": "sonic",
+   "score": 2.5041,
+   "scale": 0.0,
+   "category": "products",
+   "section": "hackathons",
+   "link": {
+    "page": "home",
+    "hash": "hackathons"
+   },
+   "variants": [],
+   "concepts": [],
+   "related": [
+    "chrome",
+    "hack",
+    "ブクスペ",
+    "ブックマーク"
    ]
   },
   {
@@ -2811,9 +2848,9 @@
    ],
    "related": [
     "web",
+    "総務省主催",
     "解析",
-    "課題",
-    "総務省主催"
+    "課題"
    ]
   },
   {
@@ -2923,77 +2960,6 @@
     "gosu",
     "カードゲーム"
    ]
-  },
-  {
-   "term": "テキスト埋め込みモデル",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "internships",
-   "section": "internships",
-   "link": {
-    "page": "home",
-    "hash": "internships"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "text embedding models"
-    },
-    {
-     "lang": "zh",
-     "text": "文本嵌入模型"
-    },
-    {
-     "lang": "ko",
-     "text": "텍스트 임베딩 모델"
-    }
-   ],
-   "concepts": [
-    "retrieval",
-    "embeddings"
-   ],
-   "related": [
-    "週間",
-    "researcher"
-   ]
-  },
-  {
-   "term": "テキスト平易化",
-   "score": 2.5041,
-   "scale": 0.0,
-   "category": "research",
-   "section": "keywords",
-   "link": {
-    "page": "home",
-    "hash": "research"
-   },
-   "variants": [
-    {
-     "lang": "en",
-     "text": "text simplification"
-    },
-    {
-     "lang": "zh",
-     "text": "文本简化"
-    },
-    {
-     "lang": "ko",
-     "text": "텍스트 단순화"
-    },
-    {
-     "lang": "fr",
-     "text": "simplification de texte"
-    },
-    {
-     "lang": "es",
-     "text": "simplificación de textos"
-    }
-   ],
-   "concepts": [
-    "readability",
-    "plain language"
-   ],
-   "related": []
   }
  ]
 }
