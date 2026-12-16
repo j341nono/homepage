@@ -20,7 +20,7 @@
 # ※ ": "（コロン＋スペース）や " #" を含む文は "..." で囲む
 # ※ 一時的に隠したい項目は、行頭に # を付けてコメントアウトする
 
-- title: ハッカソン・コンテスト
+- title: ハッカソン・コンテスト等
   id: hackathons
   grouped: true
   items:
@@ -43,7 +43,7 @@
     - title: 愛媛県知事杯 えひめ AI 地域課題解決コンテスト
       category: ソフトウェア開発
       description: あいまいな検索に対応したごみ分別アプリ「ごみサポ」で本選進出
-      award: プレゼン発表は1位
+      award: プレゼン発表 1位
       links:
         - label: GitHub
           url: https://github.com/nlp-pbl-2026/garbage-app
