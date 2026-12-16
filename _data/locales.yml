@@ -1,6 +1,6 @@
 ja:
   conference_attendance: カンファレンス聴講参加
-  other_hackathons: その他のハッカソン・コンテストを表示
+  other_hackathons: その他のハッカソン・コンテスト・活動を表示
   collapse_section: 閉じる
   expand_section: 開く
   oss:
@@ -54,7 +54,7 @@ ja:
       back: 戻る
 en:
   conference_attendance: Conference attendance
-  other_hackathons: Show other hackathons and competitions
+  other_hackathons: Show other hackathons, competitions, and activities
   collapse_section: Collapse
   expand_section: Expand
   oss:

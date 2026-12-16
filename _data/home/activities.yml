@@ -174,7 +174,6 @@
 
 - title: 技術イベント
   id: events
-  collapsed: true
   items:
     - title: KC3 Meet! Vol.06
       period: 2026年11月

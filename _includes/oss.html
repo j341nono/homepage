@@ -1,9 +1,7 @@
 {%- assign oss = site.data.oss -%}
-<section class="oss-section" data-collapsible-section aria-labelledby="oss">
-  {% include section-heading.html id='oss' title=ui.oss.title collapsed=true %}
-  <div id="oss-content">
+<section class="oss-section" aria-labelledby="oss">
+  <h3 class="portfolio-subsection-title" id="oss">{{ ui.oss.title | escape }}</h3>
   <ul class="portfolio-list">
     {% for project in oss.projects %}{% include oss-project.html project=project %}{% endfor %}
   </ul>
-  </div>
 </section>

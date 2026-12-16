@@ -31,11 +31,10 @@ bundle exec jekyll serve
 
 ## Collapsible Home sections
 
-Home sections have independent heading buttons. OSS contributions and Tech
-Events start collapsed when JavaScript is available. Hash links and Language
-Globe links reopen their destination section, and expansion state resets on
-page load. The hackathon section shows entries with an `award` first and keeps
-the other entries in a native disclosure that starts closed.
+Home sections have independent heading buttons. The hackathon section shows
+entries with an `award` first and groups its other entries, OSS contributions,
+and Tech Events in one native disclosure that starts closed. Hash links and
+Language Globe links reopen their destination.
 
 Conference attendance is stored separately in the Tech Events section's
 `attendance` list in both activity data files. Home displays it in a native

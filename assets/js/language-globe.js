@@ -767,6 +767,8 @@
     var container = section.closest("[data-collapsible-section]");
     var sectionToggle = container && container.querySelector("[data-section-toggle]");
     if (sectionToggle && sectionToggle.getAttribute("aria-expanded") === "false") sectionToggle.click();
+    var disclosure = section.closest("details");
+    if (disclosure) disclosure.open = true;
     scrollToSection(section);
     if (history.replaceState) history.replaceState(null, "", "#" + link.hash);
   }
