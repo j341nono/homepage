@@ -100,7 +100,7 @@
 </div>
 </section>
 
-{%- assign tech_events = home_data.activities | find: 'id', 'events' %}
+{%- assign tech_events = home_data.activities | where: 'id', 'events' | first %}
 {%- for section in home_data.activities %}
 {% if section.id == 'events' %}{% continue %}{% endif %}
 {% capture fallback_section_id %}activity-{{ forloop.index }}{% endcapture %}
