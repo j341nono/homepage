@@ -32,6 +32,8 @@
 
     <p class="page-lead">{{ profile.bio | escape }}</p>
 
+    <p id="research"><strong>{{ ui.research | escape }}</strong> {{ profile.research_keywords | join: ", " | escape }}</p>
+
     <div class="profile-links">
       {% include portfolio-links.html links=profile.links %}
     </div>
@@ -74,13 +76,6 @@
 </figure>
 {%- assign asset_version = site.time | date: "%s" %}
 <script defer src="{{ '/assets/js/language-globe.js' | relative_url }}?v={{ asset_version }}"></script>
-
-<section data-collapsible-section aria-labelledby="research">
-{% include section-heading.html id='research' title=ui.research %}
-<div id="research-content">
-<p>{{ ui.keywords | escape }}{{ profile.research_keywords | join: ", " | escape }}</p>
-</div>
-</section>
 
 <section data-collapsible-section aria-labelledby="publications">
 {% include section-heading.html id='publications' title=publications.title %}
