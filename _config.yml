@@ -39,7 +39,6 @@ minima:
     - index.html
     # Products は Cosmos ページの最後の星系に移したため、タブには出さない（/products/ 自体は残す）
     # - products.markdown
-    - cosmos.html
 # theme: jekyll-theme-tactile
 plugins:
   - jekyll-feed
@@ -53,6 +52,11 @@ plugins:
 # their entries' file path in the `include:` list.
 #
 exclude:
+  # Cosmos と旧 URL を一時的に公開対象から外す。
+  - cosmos.html
+  - en/cosmos.html
+  - ascii.html
+  - en/ascii.html
   - README.md
   - docs/
   - requirements-wordcloud.txt

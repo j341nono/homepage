@@ -77,6 +77,10 @@ failure handling, and contribution registration.
 
 ## Cosmos page
 
+Cosmos and the legacy `/ascii/` routes are temporarily excluded from the build in
+`_config.yml`. To restore them, remove those exclusions and add `cosmos.html`
+back to `minima.nav_pages`.
+
 `/cosmos/` and `/en/cosmos/` (the header's **Cosmos** tab) show the Home and
 Products data as a cross-media-bar menu, like a handheld game console's home
 screen:

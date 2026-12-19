@@ -18,7 +18,8 @@
   // ライトテーマでは影で、ダークテーマでは枠線でページから浮かせる。
   --globe-border: rgba(140, 162, 214, 0.18);
   --globe-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
-  --font-sans: "LINE Seed JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", sans-serif;
+  --font-sans: "Zen Maru Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", sans-serif;
+  --font-heading: "Mochiy Pop P One", var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
