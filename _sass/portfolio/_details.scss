@@ -236,11 +236,8 @@
 
   .sidebar-group .sidebar-title { font-size: 17px; line-height: 25px; }
 
-  .research-page .detail-sidebar {
-    gap: 10px;
-    .sidebar-group { gap: 8px; padding-bottom: 10px; }
-    ul, .sidebar-keywords { gap: 8px 16px; line-height: 24px; }
-  }
+  .research-page .page-lead,
+  .research-page .detail-sidebar { display: none; }
 
   .projects-page .detail-sidebar ul { gap: 8px 16px; }
   .detail-content, .research-page .detail-content { gap: 30px; }
