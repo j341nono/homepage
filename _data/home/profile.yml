@@ -17,8 +17,8 @@ facts:
     value: |-
       愛媛大学 大学院理工学研究科 理工学専攻 数理情報プログラム
       自然言語処理研究室 修士1年
-      Kaggle Dojo 3期生
-      ASPIRE 運営チーム
+      Kaggle Dojo
+      ASPIRE 運営
   - label: Email
     value: nonomura[at]ai.cs.ehime-u.ac.jp
     private: true
