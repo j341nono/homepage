@@ -108,9 +108,9 @@ a:hover {
   &.is-scroll-hidden { transform: translateY(-100%); }
 }
 
-.site-brand,
-.footer-name {
-  color: var(--text) !important;
+a.site-brand,
+a.footer-name {
+  color: var(--text);
   font-family: var(--font-heading);
 }
 
@@ -132,7 +132,7 @@ a:hover {
 }
 
 .site-nav .trigger {
-  gap: 27px;
+  gap: 28px;
 }
 
 .site-nav .page-link {
@@ -158,7 +158,7 @@ a:hover {
 }
 
 .header-preferences {
-  gap: 43px;
+  gap: 47px;
   padding-inline-start: 24px;
   border-inline-start: 1px solid var(--border);
 }

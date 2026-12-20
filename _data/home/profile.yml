@@ -5,8 +5,6 @@ name: 野々村 奏
 name_en: Kanade Nonomura
 
 # 業績の著者リストで下線を引く名前（表記ゆれを全部書く）
-institution: 愛媛大学 大学院理工学研究科 理工学専攻 数理情報プログラム
-
 author_names:
   - 野々村 奏
   - Kanade Nonomura
@@ -17,7 +15,8 @@ facts:
   - label: 所属
     list: true
     value: |-
-      愛媛大学 大学院理工学研究科 理工学専攻 数理情報プログラム 自然言語処理研究室 修士1年
+      愛媛大学 大学院理工学研究科 理工学専攻 数理情報プログラム
+      自然言語処理研究室 修士1年
       Kaggle Dojo 3期生
       ASPIRE 運営チーム
   - label: Email

@@ -2,6 +2,7 @@ ja:
   see_all: すべて見る
   activities: 活動
   activity_index: 活動一覧
+  activity_details: 詳細
   activities_lead: ハッカソン・コンテスト / インターン / 技術コミュニティ
   hackathons: ハッカソン・コンテスト
   projects: 開発プロジェクト
@@ -64,6 +65,7 @@ en:
   see_all: View all
   activities: Activities
   activity_index: Activities
+  activity_details: Details
   activities_lead: Hackathons & competitions / Internships / Tech communities
   hackathons: Hackathons & Competitions
   projects: Development Projects

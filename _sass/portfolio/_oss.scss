@@ -1,12 +1,6 @@
 // Reuse portfolio headings, list spacing and item titles.
-.oss-section {
-  overflow-wrap: anywhere;
-}
-
-.oss-stars,
-.oss-counts {
-  color: var(--muted);
-  font-size: 0.85rem;
+.oss-section .record {
+  gap: 6px;
 }
 
 .oss-stars {
@@ -15,11 +9,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.oss-summary {
-  margin: 0.2rem 0 0.4rem;
-}
-
-.oss-references,
 .oss-item-meta {
   display: inline-flex;
   flex-wrap: wrap;
@@ -27,12 +16,7 @@
   gap: 0.25rem 0.45rem;
 }
 
-.oss-references {
-  gap: 0.4rem 1rem;
-}
-
 .oss-reference {
-  font-size: 0.85rem;
   white-space: nowrap;
 }
 
@@ -50,15 +34,8 @@
   }
 }
 
-.oss-details {
-  margin-top: 0.4rem;
-
-  summary {
-    width: fit-content;
-    color: var(--muted);
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
+.oss-details > .record-meta {
+  margin-top: 8px;
 }
 
 .oss-item-list {

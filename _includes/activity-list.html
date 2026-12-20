@@ -16,7 +16,20 @@
     {% endif %}
     {% include portfolio-stats.html stats=item.stats %}
     {% if item.items.size > 0 %}
-      {% include activity-list.html items=item.items %}
+    <div class="record-links activity-related">
+      <span class="text-links">
+        {%- assign linked_items = item.items | where_exp: 'child', 'child.links.size > 0' -%}
+        {%- for child in linked_items -%}
+          {%- assign link = child.links | first -%}
+          <a href="{{ link.url | escape }}">{{ child.title | escape }} ({{ link.label | escape }})</a>
+          {%- unless forloop.last %}<span class="link-separator" aria-hidden="true">/</span>{% endunless -%}
+        {%- endfor -%}
+      </span>
+      <details>
+        <summary>{{ ui.activity_details | escape }}</summary>
+        {% include activity-list.html items=item.items %}
+      </details>
+    </div>
     {% endif %}
   </li>
   {%- endfor %}

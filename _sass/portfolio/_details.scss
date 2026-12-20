@@ -153,7 +153,26 @@
 .record-links,
 .record .award {
   font-size: 15px;
-  line-height: 24px;
+  line-height: 23px;
+}
+
+.record-links { line-height: 24px; }
+
+.activities-page .record-group .record + .record {
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.activity-related,
+.oss-related {
+  details { display: inline; }
+
+  summary {
+    display: inline list-item;
+    margin-inline-start: 0.5em;
+    cursor: pointer;
+    color: var(--muted);
+  }
 }
 
 .publication-award { color: var(--link); font-weight: 700; }

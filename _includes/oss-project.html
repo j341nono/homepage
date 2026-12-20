@@ -4,27 +4,36 @@
 <li class="record">
   <p class="record-title">{{ project.name | escape }}</p>
   {% if project.summary[language] %}<p>{{ project.summary[language] | escape }}</p>{% endif %}
-  <p class="record-links">
-    {% include text-links.html links=project.links %}
-    <span class="record-meta">
-      {% if project.stars %}<span class="oss-stars" aria-label="{{ project.stars }} GitHub stars"><span aria-hidden="true">☆</span> {{ project.stars }}</span>{% endif %}
-      {% if issues.size > 0 %}Issue {{ issues.size }}{{ ui.oss.count_suffix }} / {% endif %}PR {{ prs.size }}{{ ui.oss.count_suffix }}
+  <div class="record-links oss-related">
+    <span class="text-links">
+      {%- for link in project.links -%}
+        <a href="{{ link.url | escape }}">{% if link.label == 'GitHub' %}Repository{% else %}{{ link.label | escape }}{% endif %}</a>
+        {%- unless forloop.last %}<span class="link-separator" aria-hidden="true">/</span>{% endunless -%}
+      {%- endfor -%}
+      {%- assign first_issue = issues | first -%}
+      {%- assign first_pr = prs | first -%}
+      {%- if first_issue -%}
+        {% if project.links.size > 0 %}<span class="link-separator" aria-hidden="true">/</span>{% endif %}
+        {% include oss-item.html item=first_issue project=project reference_only=true %}
+      {%- endif -%}
+      {%- if first_pr -%}
+        {% if first_issue or project.links.size > 0 %}<span class="link-separator" aria-hidden="true">/</span>{% endif %}
+        {% include oss-item.html item=first_pr project=project reference_only=true %}
+      {%- endif -%}
     </span>
-  </p>
-  {% if project.items.size > 1 %}
-  <details class="oss-details">
-    <summary>{{ ui.oss.details | escape }}</summary>
-    <ul class="oss-item-list">
-      {% for item in project.items %}
-      <li><span>{{ item.title[language] | escape }}</span> <span class="oss-item-meta">{% include oss-item.html item=item project=project %}</span></li>
-      {% endfor %}
-    </ul>
-  </details>
-  {% else %}
-  <div class="oss-references">
-    {% for item in project.items %}
-    <span class="oss-item-meta">{% include oss-item.html item=item project=project %}</span>
-    {% endfor %}
+    {% if project.items.size > 0 %}
+    <details class="oss-details">
+      <summary>{{ ui.oss.details | escape }}</summary>
+      <p class="record-meta">
+        {% if project.stars %}<span class="oss-stars" aria-label="{{ project.stars }} GitHub stars"><span aria-hidden="true">☆</span> {{ project.stars }}</span>{% endif %}
+        {% if issues.size > 0 %}Issue {{ issues.size }}{{ ui.oss.count_suffix }} / {% endif %}PR {{ prs.size }}{{ ui.oss.count_suffix }}
+      </p>
+      <ul class="oss-item-list">
+        {% for item in project.items %}
+        <li><span>{{ item.title[language] | escape }}</span> <span class="oss-item-meta">{% include oss-item.html item=item project=project %}</span></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
   </div>
-  {% endif %}
 </li>

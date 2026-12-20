@@ -129,7 +129,8 @@
 
   & + .record { margin-top: 10px; padding-top: 10px; }
   .record-title { font-size: 17px; line-height: 25.5px; }
-  .record-meta { font-size: inherit; line-height: inherit; }
+  .record-meta,
+  .record-links { font-size: inherit; line-height: inherit; }
 }
 
 .home-overview .record-group + .record-group { margin-top: 16px; }
@@ -241,6 +242,11 @@
   .home-overview .record {
     line-height: 22px;
     .record-title { font-size: 16px; line-height: 25px; }
+  }
+
+  .overview-publications .record + .record {
+    margin-top: 11px;
+    padding-top: 11px;
   }
 
   .overview-hackathons .record-note { color: var(--award); font-weight: 700; }

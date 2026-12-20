@@ -10,7 +10,7 @@
   {%- assign secondary_name = profile.name -%}
 {%- endif -%}
 {%- assign affiliations = profile.facts | where: 'list', true | first -%}
-{%- assign affiliations = affiliations.value | remove_first: profile.institution | strip | newline_to_br | split: '<br />' -%}
+{%- assign affiliations = affiliations.value | strip | newline_to_br | split: '<br />' -%}
 {%- assign email = profile.facts | where: 'label', 'Email' | first -%}
 {%- assign research_page = site.pages | where: 'translation_key', 'research' | where: 'lang', language | first -%}
 {%- assign activities_page = site.pages | where: 'translation_key', 'activities' | where: 'lang', language | first -%}
@@ -28,9 +28,9 @@
     <h1 class="page-title profile-name">{{ display_name | escape }} <span class="profile-secondary-name">{{ secondary_name | escape }}</span></h1>
     <img class="profile-photo" src="{{ profile.photo.src | relative_url }}" width="206" height="206" alt="{{ display_name | escape }}">
     <div class="profile-affiliations">
-      <p class="profile-institution">{{ profile.institution | escape }}</p>
+      <p class="profile-institution">{{ affiliations.first | escape }}</p>
       <p class="profile-roles">
-        {%- for affiliation in affiliations -%}
+        {%- for affiliation in affiliations offset:1 -%}
           <span>{{ affiliation | strip | escape }}</span>
           {%- unless forloop.last -%}<span class="profile-role-separator{% if forloop.first %} profile-role-break{% endif %}" aria-hidden="true"> / </span>{%- endunless -%}
         {%- endfor -%}

@@ -321,7 +321,7 @@ class JekyllIntegrationTest(unittest.TestCase):
             )
             self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
             locales = yaml.safe_load((ROOT / "_data/locales.yml").read_text())
-            for language, page in (("ja", "index.html"), ("en", "en/index.html")):
+            for language, page in (("ja", "activities/index.html"), ("en", "en/activities/index.html")):
                 html = (destination / page).read_text()
                 self.assertIn("987654 GitHub stars", html)
                 self.assertIn('title="GitHub &lt;snapshot&gt; &quot;quoted&quot;"', html)
