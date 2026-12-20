@@ -4,23 +4,8 @@
   id: hackathons
   grouped: true
   items:
-  - title: YANS 2026 Hackathon
-    category: Machine Learning & Data Analysis
-    period: August 2026
-    description: Worked on detecting hallucinations by checking whether citations
-      in papers are consistent with the cited content.
-    links:
-    - label: Site
-      url: https://yans.anlp.jp/entry/yans2026hackathon
-  - title: YANS 2025 Hackathon
-    category: Machine Learning & Data Analysis
-    period: September 2025
-    description: Competed to improve mathematical problem-solving accuracy through
-      preference tuning.
-    links:
-    - label: Site
-      url: https://yans.anlp.jp/entry/yans2025hackathon
   - title: Ehime Governor’s Cup — Ehime AI Regional Problem-Solving Contest
+    short_description: "Gomisapo waste-sorting app"
     category: Software Development
     description: Selected for the final round with Gomisapo, a waste-sorting app that
       supports ambiguous search queries.
@@ -57,6 +42,8 @@
     - label: GitHub
       url: https://github.com/j341nono/bukusupe
   - title: HACK SONIC 2026 Autumn
+    short_description: "Bukusupe Chrome extension"
+    short_award: "2nd place"
     category: Software Development
     period: September 2026
     description: Developed Bukusupe, a Chrome extension that turns bookmarks into
@@ -105,6 +92,8 @@
     - label: Qiita
       url: https://qiita.com/Murakami_Shogo/items/e2e1b91fde19a3f74414
   - title: Geek CAMP 2026 Hackathon Vol. 4
+    short_description: "Group accountability mobile app"
+    short_period: "Jul.–Aug. 2026"
     category: Software Development
     period: July–August 2026
     description: 'Developed a mobile app with shared accountability: breaking a promise
@@ -118,6 +107,7 @@
     - label: Speaker Deck
       url: https://speakerdeck.com/j341nono/michi-zure
   - title: Geek CAMP 2026 Hackathon Vol. 2
+    short_description: "Focus detection and notification app"
     category: Software Development
     period: April 2026
     description: Developed a desktop app that analyzes user activity to assess, visualize,
@@ -137,7 +127,25 @@
       url: https://talent.supporterz.jp/events/cbcbae79-19d7-4ae3-a45c-75b8bb80a562/
     - label: GitHub
       url: https://github.com/bakeryforhackathon/annotopia
+  - title: YANS 2026 Hackathon
+    category: Machine Learning & Data Analysis
+    period: August 2026
+    description: Worked on detecting hallucinations by checking whether citations
+      in papers are consistent with the cited content.
+    links:
+    - label: Site
+      url: https://yans.anlp.jp/entry/yans2026hackathon
+  - title: YANS 2025 Hackathon
+    category: Machine Learning & Data Analysis
+    period: September 2025
+    description: Competed to improve mathematical problem-solving accuracy through
+      preference tuning.
+    links:
+    - label: Site
+      url: https://yans.anlp.jp/entry/yans2025hackathon
   - title: MIC-organized National CTF Contest 2026
+    short_description: "Cybersecurity competition"
+    short_award: "10th nationwide / 2nd in Matsuyama"
     category: Security
     period: October 2026
     description: Participated in a cybersecurity competition organized by Japan’s
@@ -233,10 +241,13 @@
   id: internships
   items:
   - title: LY Corporation
+    short_period: "Aug.–Sep. 2026"
     role: ML Engineer
     period: August–September 2026 (6 weeks)
     description: Improved AI-generated answers in Yahoo! JAPAN Search.
   - title: Retrieva, Inc.
+    short_period: "Feb.–Mar. 2026"
+    short_description: "Automatic prompt optimization for embedding models"
     role: Researcher
     period: February–March 2026 (7 weeks)
     description: Researched automatic prompt optimization for text embedding models.
@@ -247,11 +258,14 @@
   id: organizing
   items:
   - title: ASPIRE
+    short_description: "Intercollegiate tech club"
     period: October 2026–present
     description: A cross-university student technology community. Involved in organizing
       the community as a founding member.
   - title: University Student Planning Team — 2026 Community Experience & Exchange
       Program for Foreign Residents
+    short_title: "Community Experience & Exchange Program"
+    short_description: "University student planning team"
     period: May 2026–present
     description: Planning and organizing exchange events to help foreign residents
       settle into the community, alongside young staff from Ehime Prefecture’s Chuyo

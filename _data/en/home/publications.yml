@@ -3,6 +3,7 @@
 title: Publications
 groups:
 - title: International Conferences
+  id: international
   items:
   - title: Optimizing Task Instructions with Soft Prompts for Prompt-Based Text Embedding
       Models
@@ -11,6 +12,7 @@ groups:
     - Satoru Katsumata
     - Jiro Nishitoba
     - Tomoyuki Kajiwara
+    short_venue: "PACLIC 2026 · Taipei, Taiwan · Dec. 2026 (to appear)"
     venue: In Proceedings of the 40th Pacific Asia Conference on Language, Information
       and Computation (PACLIC 2026), Taipei, Taiwan, December 2026. (to appear)
   - title: Mitigating Language Bias in Multilingual Sentence Embeddings for Cross-lingual
@@ -20,6 +22,7 @@ groups:
     - Keita Fukushima
     - Risa Kondo
     - Tomoyuki Kajiwara
+    short_venue: "*SEM 2026 · San Diego, United States · Jul. 2026"
     venue: In Proceedings of the 15th Joint Conference on Lexical and Computational
       Semantics (*SEM 2026), pp.385–394, San Diego, California, United States, July
       2026.
@@ -33,6 +36,7 @@ groups:
     - Keita Fukushima
     - Risa Kondo
     - Tomoyuki Kajiwara
+    short_venue: "ACL SRW 2026 · San Diego, United States · Jul. 2026"
     venue: "In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Student Research Workshop) (ACL SRW 2026),
       pp.1169–1176, San Diego, California, United States, July 2026."
     links:
@@ -48,12 +52,14 @@ groups:
     - Kanade Nonomura
     - Yuki Fujiwara
     - Tomoyuki Kajiwara
+    short_venue: "LREC 2026 · Mallorca, Spain · May 2026"
     venue: In Proceedings of the 15th Language Resources and Evaluation Conference
       (LREC 2026), pp.2987–2995, Mallorca, Spain, May 2026.
     links:
     - label: PDF
       url: https://aclanthology.org/2026.lrec-1.233.pdf
 - title: Domestic Conferences (Japan)
+  id: domestic
   items:
   - title: Disentangling Meaning and Language Components in Diverse Multilingual Sentence
       Embeddings
@@ -62,6 +68,7 @@ groups:
     - Keita Fukushima
     - Risa Kondo
     - Tomoyuki Kajiwara
+    short_venue: "JSAI 2026 · Jun. 2026"
     venue: The 40th Annual Conference of the Japanese Society for Artificial Intelligence
       (JSAI 2026), 4yin-b-54, June 2026. (in Japanese)
     links:
@@ -76,6 +83,7 @@ groups:
     - Kanade Nonomura
     - Yuki Fujiwara
     - Tomoyuki Kajiwara
+    short_venue: "NLP 2026 · Mar. 2026"
     venue: The 32nd Annual Meeting of the Association for Natural Language Processing
       (NLP 2026), pp.1748–1752, March 2026. (in Japanese)
     links:
@@ -88,6 +96,7 @@ groups:
     - Keita Fukushima
     - Risa Kondo
     - Tomoyuki Kajiwara
+    short_venue: "NLP 2026 · Mar. 2026"
     venue: The 32nd Annual Meeting of the Association for Natural Language Processing
       (NLP 2026), pp.3842–3846, March 2026. (in Japanese)
     links:
@@ -97,6 +106,7 @@ groups:
     authors:
     - Kanade Nonomura
     - Tomoyuki Kajiwara
+    short_venue: "IPSJ 2026 · Mar. 2026"
     venue: The 88th National Convention of the Information Processing Society of Japan,
       pp.281–282, March 2026. (in Japanese)
     award: Student Encouragement Award
@@ -104,13 +114,18 @@ groups:
     - label: PDF
       url: https://moguranosenshi.sakura.ne.jp/publications/ipsj88-nonomura.pdf
 - title: Symposia
+  id: symposia
   items:
+  - title: Continuous Control of Sentence Difficulty with Large Language Models
+    short_venue: 3rd Lexicon and Collocation Workshop · Nov. 2026
+    venue: 3rd Lexicon and Collocation Workshop, November 2026
   - title: Toward Continuous Control of Sentence Difficulty Based on Embedding Norms
       of Large Language Models
     authors:
     - Kanade Nonomura
     - Tomoyuki Kajiwara
     - Yuki Arase
+    short_venue: "YANS 2026 · Aug. 2026"
     venue: The 21st Young Researcher Association for NLP Studies Symposium (YANS 2026),
       August 2026. (in Japanese)
   - title: A Study on Disentangling Meaning and Language Components in Multilingual
@@ -119,5 +134,6 @@ groups:
     - Kanade Nonomura
     - Risa Kondo
     - Tomoyuki Kajiwara
+    short_venue: "YANS 2025 · Sep. 2025"
     venue: The 20th Young Researcher Association for NLP Studies Symposium (YANS 2025),
       September 2025. (in Japanese)

@@ -128,94 +128,16 @@
 
   setTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
 
-  // ==================================================
-  // Home のセクション開閉。JS がない場合は本文を表示し続ける。
-  // ==================================================
-  var collapsibleSections = [];
-  document.querySelectorAll("[data-section-toggle]").forEach(function (button) {
-    var content = document.getElementById(button.getAttribute("aria-controls"));
-    if (!content) return;
-
-    function setExpanded(expanded) {
-      var label = expanded ? button.dataset.collapseLabel : button.dataset.expandLabel;
-      content.hidden = !expanded;
-      button.setAttribute("aria-expanded", expanded ? "true" : "false");
-      button.setAttribute("aria-label", button.dataset.sectionTitle + ": " + label);
-      button.setAttribute("title", label);
-    }
-
-    button.addEventListener("click", function () {
-      setExpanded(button.getAttribute("aria-expanded") !== "true");
-    });
-    button.hidden = false;
-
-    // 見出し全体をクリックしても開閉する。キーボード操作は従来どおりボタンで行い、
-    // 見出しの文字を選択しただけのときは開閉しない。
-    var heading = button.closest(".portfolio-section-heading");
-    if (heading) {
-      heading.classList.add("is-toggleable");
-      heading.addEventListener("click", function (event) {
-        if (event.target.closest("button, a")) return;
-        var selection = window.getSelection && window.getSelection();
-        if (selection && !selection.isCollapsed && heading.contains(selection.anchorNode)) return;
-        button.click();
-      });
-    }
-    collapsibleSections.push({
-      section: button.closest("[data-collapsible-section]"),
-      content: content,
-      setExpanded: setExpanded
-    });
-  });
-
-  // ページ内リンクで移動した先が閉じている場合は開く。
   function revealHashSection() {
     var id;
     try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (error) { return; }
     var target = id && document.getElementById(id);
-    if (!target) return;
-    var revealed = false;
-    collapsibleSections.forEach(function (entry) {
-      if (entry.content.hidden && entry.section.contains(target)) {
-        entry.setExpanded(true);
-        revealed = true;
-      }
-    });
-    var disclosure = target.closest("details:not([open])");
+    var disclosure = target && target.closest("details:not([open])");
     if (disclosure) {
       disclosure.open = true;
-      revealed = true;
+      target.scrollIntoView({ block: "start" });
     }
-    if (revealed) target.scrollIntoView({ block: "start" });
   }
   window.addEventListener("hashchange", revealHashSection);
   revealHashSection();
-
-  // ==================================================
-  // Products のカテゴリ絞り込み
-  // ==================================================
-  var filter = document.querySelector("[data-products-filter]");
-
-  if (filter) {
-    var filterButtons = Array.from(filter.querySelectorAll("[data-filter]"));
-    var productCards = Array.from(document.querySelectorAll(".products-card[data-categories]"));
-
-    function applyFilter(category) {
-      filterButtons.forEach(function (button) {
-        button.setAttribute("aria-pressed", button.dataset.filter === category ? "true" : "false");
-      });
-      productCards.forEach(function (card) {
-        card.hidden = category !== "all" && card.dataset.categories.split("|").indexOf(category) === -1;
-      });
-    }
-
-    filterButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        applyFilter(button.dataset.filter);
-      });
-    });
-
-    // JS が動かない環境では絞り込みを出さず、全件をそのまま見せる
-    filter.hidden = false;
-  }
 })();

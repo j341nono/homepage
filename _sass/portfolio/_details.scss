@@ -1,0 +1,252 @@
+.detail-page {
+  padding: 52px 0 76px;
+}
+
+.page-intro {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+
+.page-lead {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.research-page .page-lead { font-weight: 700; }
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 50px);
+  align-items: start;
+}
+
+.detail-sidebar {
+  display: grid;
+  gap: 14px;
+  color: var(--muted);
+  line-height: 26px;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  a { color: var(--muted); }
+  .sidebar-external,
+  .sidebar-accent { color: var(--link); font-weight: 700; }
+  .sidebar-external { font-size: 15px; line-height: 24px; }
+}
+
+.sidebar-group {
+  display: grid;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+
+  .sidebar-title {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 29px;
+  }
+}
+
+.research-page .detail-sidebar {
+  gap: 17px;
+
+  .sidebar-group { gap: 17px; padding-bottom: 17px; }
+  ul { gap: 17px; font-weight: 700; line-height: 25px; }
+  .sidebar-keywords { gap: 0; font-weight: 500; line-height: 30px; }
+}
+
+.projects-page .detail-sidebar {
+  gap: 12px;
+  font-size: 15px;
+  line-height: 24px;
+
+  ul, .sidebar-group { gap: 12px; }
+  .sidebar-group { padding-bottom: 12px; }
+}
+
+.detail-content {
+  display: grid;
+  gap: 38px;
+  min-width: 0;
+}
+
+.detail-section {
+  display: grid;
+  gap: 18px;
+
+  > .section-title {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+  }
+}
+
+.research-page .detail-content { gap: 36px; }
+.research-page .detail-section {
+  gap: 26px;
+
+  > .section-title { padding-bottom: 26px; }
+}
+
+.research-page .research-topics {
+  gap: 16px;
+  > .section-title { padding-bottom: 16px; }
+}
+
+.research-keywords {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.record-list {
+  padding: 0;
+  list-style: none;
+}
+
+.record-group h3 {
+  margin-bottom: 14px;
+  font-size: 21px;
+  line-height: 30px;
+}
+
+.record {
+  display: grid;
+  gap: 5px;
+  line-height: 25px;
+  overflow-wrap: anywhere;
+
+  & + .record {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+
+  .record-list {
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid var(--border);
+    margin: 5px 0;
+  }
+}
+
+.record-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.record-meta {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.record-links,
+.record .award {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.publication-award { color: var(--link); font-weight: 700; }
+.publication-link { white-space: nowrap; }
+.portfolio-stats { color: var(--muted); }
+
+.research-page {
+  .record-group h3 { margin-bottom: 15px; font-size: 22px; line-height: 32px; }
+  .record { gap: 6px; }
+  .record + .record { margin-top: 15px; padding-top: 15px; }
+  .record-meta { font-size: 16px; line-height: 25px; }
+}
+
+.projects-page .detail-section {
+  gap: 24px;
+
+  > .section-title { padding-bottom: 24px; }
+}
+
+.project-list {
+  .record { gap: 8px; line-height: 26px; }
+  .record + .record { margin-top: 24px; padding-top: 24px; }
+  .record-title { font-size: 23px; line-height: 34px; }
+}
+
+.project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 20px;
+
+  .record-meta { line-height: 24px; text-align: end; }
+}
+
+.project-event { color: var(--link); font-size: 15px; line-height: 23px; }
+.project-awards { list-style: none; padding: 0; }
+.project-technologies {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+
+  span { margin-inline-start: 0.4em; }
+}
+
+@media (max-width: 740px) {
+  .detail-page { padding: 30px 0 42px; }
+
+  .page-intro { padding-bottom: 20px; margin-bottom: 20px; }
+  .page-lead { font-size: 15px; line-height: 24px; }
+
+  .detail-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .detail-sidebar {
+    gap: 10px;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+  }
+
+  .sidebar-group .sidebar-title { font-size: 17px; line-height: 25px; }
+
+  .research-page .detail-sidebar {
+    gap: 10px;
+    .sidebar-group { gap: 8px; padding-bottom: 10px; }
+    ul, .sidebar-keywords { gap: 8px 16px; line-height: 24px; }
+  }
+
+  .projects-page .detail-sidebar ul { gap: 8px 16px; }
+  .detail-content, .research-page .detail-content { gap: 30px; }
+
+  .detail-section,
+  .research-page .detail-section,
+  .projects-page .detail-section {
+    gap: 16px;
+    > .section-title { padding-bottom: 7px; }
+  }
+
+  .record-group h3,
+  .research-page .record-group h3 {
+    font-size: 17px;
+    line-height: 25px;
+    margin-bottom: 11px;
+  }
+
+  .record-title { font-size: 16px; line-height: 25px; }
+  .record-meta, .research-page .record-meta { font-size: 14px; line-height: 22px; }
+  .record + .record { margin-top: 12px; padding-top: 12px; }
+
+  .project-list .record-title { font-size: 18px; line-height: 27px; }
+  .project-heading {
+    display: block;
+    .record-meta { margin-top: 4px; text-align: start; }
+  }
+}

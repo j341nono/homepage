@@ -3,14 +3,13 @@
 {%- assign translated_pages = site.pages | where: 'lang', language -%}
 <header class="site-header">
   <div class="wrapper">
+    {%- assign home_page = translated_pages | where: 'translation_key', 'home' | first -%}
+    <a class="site-brand" href="{{ home_page.url | relative_url }}">{{ site.title | escape }}</a>
     <div class="site-header-actions">
       <nav class="site-nav" aria-label="{{ ui.navigation | escape }}">
         <div class="trigger">
-          {%- assign default_paths = site.pages | map: "path" -%}
-          {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
-          {%- for path in page_paths -%}
-            {%- assign original_page = site.pages | where: "path", path | first -%}
-            {%- assign my_page = translated_pages | where: 'translation_key', original_page.translation_key | first -%}
+          {%- for key in site.navigation -%}
+            {%- assign my_page = translated_pages | where: 'translation_key', key | first -%}
             {%- if my_page.title -%}
             <a class="page-link{% if page.url == my_page.url %} is-current{% endif %}" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ my_page.title | escape }}</a>
             {%- endif -%}
@@ -21,11 +20,6 @@
       {%- if page.translation_key %}
       <details class="language-switch" data-language-switch>
         <summary>
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9"/>
-            <ellipse cx="12" cy="12" rx="4" ry="9"/>
-            <path d="M3 12h18"/>
-          </svg>
           <span>{% if language == 'ja' %}日本語{% else %}English{% endif %}</span>
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg>
         </summary>
@@ -46,12 +40,6 @@
           <path d="M20.99 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.78 9.79Z"/>
         </svg>
       </button>
-      <script>
-        document.currentScript.previousElementSibling.setAttribute(
-          "aria-pressed",
-          document.documentElement.dataset.theme === "dark" ? "true" : "false"
-        );
-      </script>
       </div>
     </div>
   </div>

@@ -1,4 +1,12 @@
 ja:
+  see_all: すべて見る
+  activities: 活動
+  activity_index: 活動一覧
+  activities_lead: ハッカソン・コンテスト / インターン / 技術コミュニティ
+  hackathons: ハッカソン・コンテスト
+  projects: 開発プロジェクト
+  project_count_suffix: 件
+  on_this_page: このページの目次
   conference_attendance: カンファレンス聴講参加
   other_hackathons: その他ハッカソン・コンテスト
   collapse_section: 閉じる
@@ -53,6 +61,14 @@ ja:
       enter: 決定
       back: 戻る
 en:
+  see_all: View all
+  activities: Activities
+  activity_index: Activities
+  activities_lead: Hackathons & competitions / Internships / Tech communities
+  hackathons: Hackathons & Competitions
+  projects: Development Projects
+  project_count_suffix: ' projects'
+  on_this_page: On this page
   conference_attendance: Conference attendance
   other_hackathons: Other hackathons and competitions
   collapse_section: Collapse

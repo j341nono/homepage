@@ -1,0 +1,42 @@
+{%- assign language = page.lang -%}
+{%- assign ui = site.data.locales[language] -%}
+{%- assign home_data = site.data.home -%}
+{%- if language == 'en' -%}{%- assign home_data = site.data.en.home -%}{%- endif -%}
+{%- assign publications = home_data.publications -%}
+{%- assign keywords = home_data.profile.research_keywords -%}
+{%- assign acl_link = home_data.profile.links | where: 'label', 'ACL Anthology' | first -%}
+{%- assign lead = keywords | join: ' / ' -%}
+
+<div class="detail-page research-page">
+  {% include page-intro.html lead=lead %}
+  <div class="detail-layout">
+    <nav class="detail-sidebar" aria-label="{{ ui.on_this_page | escape }}">
+      <div class="sidebar-group">
+        <a class="sidebar-title" href="#research">{{ ui.research | escape }}</a>
+        <ul class="sidebar-keywords">
+          {% for keyword in keywords %}<li>{{ keyword | escape }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="sidebar-group">
+        <a class="sidebar-title" href="#publications">{{ publications.title | escape }}</a>
+        <ul>
+          {% for group in publications.groups %}
+          <li><a{% if forloop.first %} class="sidebar-accent"{% endif %} href="#{{ group.id | default: group.title | slugify }}">{{ group.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <a class="sidebar-external" href="{{ acl_link.url | escape }}">{{ acl_link.label | escape }}</a>
+    </nav>
+
+    <div class="detail-content">
+      <section id="research" class="detail-section research-topics">
+        <h2 class="section-title">{{ ui.research | escape }}</h2>
+        <p class="research-keywords">{{ keywords | join: '　/　' | escape }}</p>
+      </section>
+      <section id="publications" class="detail-section">
+        <h2 class="section-title">{{ publications.title | escape }}</h2>
+        {% include publication-groups.html publications=publications author_names=home_data.profile.author_names %}
+      </section>
+    </div>
+  </div>
+</div>

@@ -24,23 +24,8 @@
   id: hackathons
   grouped: true
   items:
-    - title: 第21回言語処理若手シンポジウム (YANS2026) ハッカソン
-      category: 機械学習・データ分析
-      period: 2026年8月
-      description: 論文中の引用が引用先の内容と整合しているかを判定し、ハルシネーションを検出するタスク
-      links:
-        - label: Site
-          url: https://yans.anlp.jp/entry/yans2026hackathon
-
-    - title: 第20回言語処理若手シンポジウム (YANS2025) ハッカソン
-      category: 機械学習・データ分析
-      period: 2025年9月
-      description: 選好チューニングを用いた訓練により、数学問題の正答率を競う課題
-      links:
-        - label: Site
-          url: https://yans.anlp.jp/entry/yans2025hackathon
-
     - title: 愛媛県知事杯 えひめ AI 地域課題解決コンテスト
+      short_description: "ごみ分別アプリ「ごみサポ」"
       category: ソフトウェア開発
       description: あいまいな検索に対応したごみ分別アプリ「ごみサポ」で本選進出
       award: プレゼン発表 1位
@@ -77,6 +62,8 @@
           url: https://github.com/j341nono/bukusupe
 
     - title: HACK SONIC 2026 秋
+      short_description: "Chrome拡張機能「ブクスペ」"
+      short_award: "第2位"
       category: ソフトウェア開発
       period: 2026年9月
       description: ブックマークを宇宙空間に浮かぶ星に変え、銀河を眺めたり星座を作ったりしながら目的のページを探せるChrome拡張機能「ブクスペ」の開発
@@ -124,6 +111,9 @@
           url: https://qiita.com/Murakami_Shogo/items/e2e1b91fde19a3f74414
 
     - title: 【技育CAMP2026】ハッカソン Vol.4
+      short_title: "技育CAMP2026 ハッカソン Vol.4"
+      short_description: "連帯責任型モバイルアプリ"
+      short_period: "2026年7〜8月"
       category: ソフトウェア開発
       period: 2026年7月〜8月
       description: 約束を破ると、仲間に「スクワット負債」が発生する連帯責任型のモバイルアプリの開発
@@ -140,6 +130,8 @@
       #   - 賞金：30,000円
 
     - title: 【技育CAMP2026】ハッカソン Vol.2
+      short_title: "技育CAMP2026 ハッカソン Vol.2"
+      short_description: "集中状況の判定・通知アプリ"
       category: ソフトウェア開発
       period: 2026年4月
       description: ユーザーの作業状況を解析し、「集中しているかどうか」を判定・可視化・通知するデスクトップアプリケーションの開発
@@ -163,7 +155,25 @@
         - label: GitHub
           url: https://github.com/bakeryforhackathon/annotopia
 
+    - title: 第21回言語処理若手シンポジウム (YANS2026) ハッカソン
+      category: 機械学習・データ分析
+      period: 2026年8月
+      description: 論文中の引用が引用先の内容と整合しているかを判定し、ハルシネーションを検出するタスク
+      links:
+        - label: Site
+          url: https://yans.anlp.jp/entry/yans2026hackathon
+
+    - title: 第20回言語処理若手シンポジウム (YANS2025) ハッカソン
+      category: 機械学習・データ分析
+      period: 2025年9月
+      description: 選好チューニングを用いた訓練により、数学問題の正答率を競う課題
+      links:
+        - label: Site
+          url: https://yans.anlp.jp/entry/yans2025hackathon
+
     - title: 総務省主催 全国型CTFコンテスト 2026
+      short_description: "セキュリティ競技"
+      short_award: "全国オフライン10位 / 松山会場2位"
       category: セキュリティ
       period: 2026年10月
       description: 総務省主催のサイバーセキュリティ競技。暗号、Web、ネットワーク、フォレンジックなどの課題を解析し、隠されたFlagの獲得を競う
@@ -264,11 +274,14 @@
   id: internships
   items:
     - title: LINEヤフー株式会社
+      short_period: "2026年8月〜9月"
       role: ML Engineer
       period: 2026年8月〜9月（6週間）
       description: Yahoo!検索におけるAI回答の改善
 
     - title: 株式会社レトリバ
+      short_period: "2026年2月〜3月"
+      short_description: "埋め込みモデルの自動プロンプト最適化"
       role: Researcher
       period: 2026年2月〜3月（7週間）
       description: テキスト埋め込みモデルに対する自動プロンプト最適化の研究
@@ -280,10 +293,13 @@
   id: organizing
   items:
     - title: ASPIRE
+      short_description: "技術系インカレサークル"
       period: 2026年10月〜現在
       description: 技術系インカレサークル。立ち上げメンバーとして運営に参加
 
     - title: 令和8年度 外国人材地域体験・交流モデル事業 大学生企画運営チーム
+      short_title: "外国人材地域体験・交流モデル事業"
+      short_description: "大学生企画運営チーム"
       period: 2026年5月〜現在
       description: 愛媛県中予地方局の若手職員・県内大学生とともに、外国人材の地域定着に向けた交流イベントの企画・運営に参加
       links:

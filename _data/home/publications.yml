@@ -17,13 +17,16 @@ title: 研究業績
 
 groups:
   - title: 国際会議
+    id: international
     items:
       - title: Optimizing Task Instructions with Soft Prompts for Prompt-Based Text Embedding Models
         authors: [Kanade Nonomura, Satoru Katsumata, Jiro Nishitoba, Tomoyuki Kajiwara]
+        short_venue: "PACLIC 2026 · Taipei, Taiwan · Dec. 2026 (to appear)"
         venue: In Proceedings of the 40th Pacific Asia Conference on Language, Information and Computation (PACLIC 2026), Taipei, Taiwan, December 2026. (to appear)
 
       - title: Mitigating Language Bias in Multilingual Sentence Embeddings for Cross-lingual Similarity Estimation
         authors: [Kanade Nonomura, Keita Fukushima, Risa Kondo, Tomoyuki Kajiwara]
+        short_venue: "*SEM 2026 · San Diego, United States · Jul. 2026"
         venue: In Proceedings of the 15th Joint Conference on Lexical and Computational Semantics (*SEM 2026), pp.385–394, San Diego, California, United States, July 2026.
         links:
           - label: PDF
@@ -33,6 +36,7 @@ groups:
 
       - title: Disentangling Meaning and Language Components in Diverse Multilingual Sentence Embeddings
         authors: [Kanade Nonomura, Keita Fukushima, Risa Kondo, Tomoyuki Kajiwara]
+        short_venue: "ACL SRW 2026 · San Diego, United States · Jul. 2026"
         venue: "In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Student Research Workshop) (ACL SRW 2026), pp.1169–1176, San Diego, California, United States, July 2026."
         links:
           - label: PDF
@@ -42,6 +46,7 @@ groups:
 
       - title: "HOTATE: A Japanese Dialogue Corpus Annotated with Responses of Private Thoughts and Public Statements"
         authors: [Yuko Toda, Daisuke Maekawa, Kota Manabe, Eito Yoneyama, Kanade Nonomura, Yuki Fujiwara, Tomoyuki Kajiwara]
+        short_venue: "LREC 2026 · Mallorca, Spain · May 2026"
         venue: In Proceedings of the 15th Language Resources and Evaluation Conference (LREC 2026), pp.2987–2995, Mallorca, Spain, May 2026.
         links:
           - label: PDF
@@ -50,9 +55,11 @@ groups:
         #   - 採択：944 / 1,786（52.85%）
 
   - title: 国内会議
+    id: domestic
     items:
       - title: 多様な多言語文埋め込みに対する意味要素と言語要素の分離
         authors: [野々村 奏, 福島 啓太, 近藤 里咲, 梶原 智之]
+        short_venue: "人工知能学会第40回年次大会 · 2026年6月"
         venue: 人工知能学会第40回年次大会, 4yin-b-54, June 2026
         links:
           - label: PDF
@@ -60,6 +67,7 @@ groups:
 
       - title: HOTATE：本音と建前の応答対からなる対話コーパスの構築
         authors: [戸田 裕子, 前川 大輔, 眞鍋 光汰, 米山 瑛人, 野々村 奏, 藤原 有希, 梶原 智之]
+        short_venue: "言語処理学会第32回年次大会 · 2026年3月"
         venue: 言語処理学会第32回年次大会, pp.1748-1752, March 2026
         links:
           - label: PDF
@@ -67,6 +75,7 @@ groups:
 
       - title: 多言語文埋め込みの意味と言語の分離のための損失関数の分析
         authors: [野々村 奏, 福島 啓太, 近藤 里咲, 梶原 智之]
+        short_venue: "言語処理学会第32回年次大会 · 2026年3月"
         venue: 言語処理学会第32回年次大会, pp.3842-3846, March 2026
         links:
           - label: PDF
@@ -74,6 +83,7 @@ groups:
 
       - title: 日本語文埋め込み獲得のための大規模言語モデルのプロンプト設計
         authors: [野々村 奏, 梶原 智之]
+        short_venue: "情報処理学会第88回全国大会 · 2026年3月"
         venue: 情報処理学会第88回全国大会, pp.281-282, March 2026
         award: 学生奨励賞
         links:
@@ -81,14 +91,18 @@ groups:
             url: https://moguranosenshi.sakura.ne.jp/publications/ipsj88-nonomura.pdf
 
   - title: シンポジウム・研究会
+    id: symposia
     items:
       - title: 大規模言語モデルによる文難易度の連続的制御
+        short_venue: "第3回語彙・コロケーション研究会 · 2026年11月"
         venue: 第3回語彙・コロケーション研究会, November 2026
 
       - title: 大規模言語モデルの埋め込みノルムに基づく連続的な文難易度制御に向けて
         authors: [野々村 奏, 梶原 智之, 荒瀬 由紀]
+        short_venue: "第21回言語処理若手シンポジウム YANS2026 · 2026年8月"
         venue: 第21回言語処理若手シンポジウム (YANS2026), August 2026
 
       - title: 多言語文埋め込みの意味要素と言語要素の分離に関する調査
         authors: [野々村 奏, 近藤 里咲, 梶原 智之]
+        short_venue: "第20回言語処理若手シンポジウム YANS2025 · 2025年9月"
         venue: 第20回言語処理若手シンポジウム(YANS2025), September 2025

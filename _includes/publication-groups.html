@@ -1,0 +1,31 @@
+{%- for group in include.publications.groups %}
+<section class="record-group" id="{{ group.id | default: group.title | slugify }}" aria-labelledby="publication-group-{{ forloop.index }}">
+  <h3 id="publication-group-{{ forloop.index }}">{{ group.title | escape }}</h3>
+  <ul class="record-list">
+    {%- for item in group.items %}
+    <li class="record">
+      <p class="record-title">{{ item.title | escape }}</p>
+      {% if include.overview %}
+        <p class="record-meta">{{ item.short_venue | default: item.venue | escape }}</p>
+        {% if item.award or item.links.size > 0 %}
+        <p class="record-links">
+          {% if item.award %}<span class="publication-award">{{ item.award | escape }}</span>{% endif %}
+          {% include publication-links.html links=item.links %}
+        </p>
+        {% endif %}
+      {% else %}
+        <p class="record-meta">
+          {%- for author in item.authors -%}
+            {%- if include.author_names contains author -%}<u>{{ author | escape }}</u>{%- else -%}{{ author | escape }}{%- endif -%}{{ ', ' }}
+          {%- endfor -%}
+          {{ item.venue | escape }}
+          {% if item.award %} <span class="publication-award">{{ item.award | escape }}</span>{% endif %}
+          {% include publication-links.html links=item.links %}
+        </p>
+        {% include portfolio-stats.html stats=item.stats %}
+      {% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

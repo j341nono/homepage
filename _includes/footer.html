@@ -1,26 +1,14 @@
+{%- assign language = page.lang | default: site.lang -%}
+{%- assign profile = site.data.home.profile -%}
+{%- if language == 'en' -%}{%- assign profile = site.data.en.home.profile -%}{%- endif -%}
+{%- assign home_page = site.pages | where: 'translation_key', 'home' | where: 'lang', language | first -%}
 <footer class="site-footer h-card">
-  {%- assign home_url = '/' -%}
-  {%- if page.lang == 'en' -%}{%- assign home_url = '/en/' -%}{%- endif %}
-  <data class="u-url" value="{{ home_url | relative_url }}"></data>
-
   <div class="wrapper">
-
-    <div class="footer-col-wrapper">
-      <div class="footer-col">
-        <ul class="contact-list">
-          <li class="p-name no-select">Kanade Nonomura</li>
-          {% if site.email %}
-            <li class="no-select">{{ site.email }}</li>
-          {% endif %}
-        </ul>
-      </div>
+    <div>
+      <a class="footer-name p-name u-url" href="{{ home_page.url | relative_url }}">{{ site.title | escape }}</a>
+      <p class="footer-email no-select">{{ site.email | escape }}</p>
     </div>
-
-    <div class="social-links">
-      {%- include social.html -%}
-    </div>
-
+    {%- capture twitter_url -%}https://x.com/{{ site.twitter_username }}{%- endcapture -%}
+    {% include text-links.html links=profile.links extra_label='X' extra_url=twitter_url %}
   </div>
-
 </footer>
-

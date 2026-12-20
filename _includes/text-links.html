@@ -1,0 +1,11 @@
+{%- if include.links.size > 0 or include.extra_url -%}
+<span class="text-links">
+  {%- for link in include.links -%}
+    <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>
+    {%- unless forloop.last and include.extra_url == nil %}<span class="link-separator" aria-hidden="true">/</span>{% endunless -%}
+  {%- endfor -%}
+  {%- if include.extra_url -%}
+    <a href="{{ include.extra_url | escape }}">{{ include.extra_label | escape }}</a>
+  {%- endif -%}
+</span>
+{%- endif -%}

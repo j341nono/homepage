@@ -1,19 +1,23 @@
-<ul class="portfolio-list">
+<ul class="record-list">
   {%- for item in include.items %}
-  <li>
-    <span class="portfolio-item-title">{{ item.title | escape }}</span>
-    {%- if item.role or item.period %}<br>
-    <span class="portfolio-item-meta">{% if item.role %}{{ item.role | escape }} ｜ {% endif %}{{ item.period | escape }}</span>
-    {%- endif %}
-    {%- if item.description or item.award or item.links %}<br>
-    {{ item.description | escape }}
-    {%- if item.award %}{% if item.description %}，{% endif %}<span class="award">{{ item.award | escape }}</span>{% endif %}
-    {% include portfolio-links.html links=item.links %}
-    {%- endif %}
+  <li class="record">
+    <p class="record-title">{{ item.title | escape }}</p>
+    {% if item.role or item.period %}
+    <p class="record-meta">
+      {{- item.role | escape -}}
+      {%- if item.role and item.period %} / {% endif -%}
+      {{- item.period | escape -}}
+    </p>
+    {% endif %}
+    {% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+    {% if item.award %}<p class="award">{{ item.award | escape }}</p>{% endif %}
+    {% if item.links.size > 0 %}
+    <p class="record-links">{% include text-links.html links=item.links %}</p>
+    {% endif %}
     {% include portfolio-stats.html stats=item.stats %}
-    {%- if item.items %}
-    {% include activity-list.html items=item.items %}
-    {%- endif %}
+    {% if item.items.size > 0 %}
+      {% include activity-list.html items=item.items %}
+    {% endif %}
   </li>
   {%- endfor %}
 </ul>

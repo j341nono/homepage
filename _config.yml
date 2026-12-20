@@ -34,12 +34,11 @@ github_username:  j341nono
 # Build settings
 # theme: jekyll-theme-hacker
 theme: minima
-minima:
-  nav_pages:
-    - index.html
-    # Products は Cosmos ページの最後の星系に移したため、タブには出さない（/products/ 自体は残す）
-    # - products.markdown
-# theme: jekyll-theme-tactile
+navigation:
+  - home
+  - research
+  - projects
+  - activities
 plugins:
   - jekyll-feed
 

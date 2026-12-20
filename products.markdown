@@ -1,10 +1,6 @@
 ---
-layout: default
-title: Products
-permalink: /products/
-wide: true
+layout: redirect
 lang: ja
-locale: ja_JP
-translation_key: products
+permalink: /products/
+redirect_to: /projects/
 ---
-{% include products.html %}

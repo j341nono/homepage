@@ -1,139 +1,80 @@
-{%- assign language = page.lang | default: site.lang -%}
+{%- assign language = page.lang -%}
 {%- assign ui = site.data.locales[language] -%}
 {%- assign home_data = site.data.home -%}
-{%- if language == 'en' -%}
-  {%- assign home_data = site.data.en.home -%}
-{%- endif -%}
-{%- comment -%}
-  日本語は _data/home/、英語は _data/en/home/ 以下の YAML に書く。
-    profile.yml       … プロフィール・研究分野のキーワード
-    publications.yml  … 研究業績
-    activities.yml    … ハッカソン・インターンなど、研究業績より下のセクション
-{%- endcomment -%}
+{%- if language == 'en' -%}{%- assign home_data = site.data.en.home -%}{%- endif -%}
 {%- assign profile = home_data.profile -%}
-{%- assign publications = home_data.publications -%}
 {%- assign display_name = profile.name -%}
 {%- assign secondary_name = profile.name_en -%}
 {%- if language == 'en' -%}
   {%- assign display_name = profile.name_en -%}
   {%- assign secondary_name = profile.name -%}
 {%- endif -%}
+{%- assign affiliations = profile.facts | where: 'list', true | first -%}
+{%- assign affiliations = affiliations.value | remove_first: profile.institution | strip | newline_to_br | split: '<br />' -%}
+{%- assign email = profile.facts | where: 'label', 'Email' | first -%}
+{%- assign research_page = site.pages | where: 'translation_key', 'research' | where: 'lang', language | first -%}
+{%- assign activities_page = site.pages | where: 'translation_key', 'activities' | where: 'lang', language | first -%}
+{%- assign activities_url = activities_page.url | relative_url -%}
+{%- assign hackathons_url = activities_url | append: '#hackathons' -%}
+{%- assign hackathons = home_data.activities | where: 'id', 'hackathons' | first -%}
+{%- assign winners = hackathons.items | where_exp: 'item', 'item.award' -%}
+{%- assign internships = home_data.activities | where: 'id', 'internships' | first -%}
+{%- assign organizing = home_data.activities | where: 'id', 'organizing' | first -%}
+{%- assign achievements = home_data.activities | where: 'id', 'achievements' | first -%}
+{%- assign events = home_data.activities | where: 'id', 'events' | first -%}
 
-<div class="profile">
-  <div class="profile-body">
-    <h1 class="page-title">{{ display_name | escape }} <span class="page-title-sub">{{ secondary_name | escape }}</span></h1>
-
-    <dl class="profile-facts">
-      {%- for fact in profile.facts %}
-      <dt>{{ fact.label | escape }}</dt>
-      <dd>{% include profile-fact-value.html fact=fact %}</dd>
-      {%- endfor %}
-    </dl>
-
-    <p class="page-lead">{{ profile.bio | escape }}</p>
-
-    <p id="research"><strong>{{ ui.research | escape }}</strong> {{ profile.research_keywords | join: ", " | escape }}</p>
-
-    <div class="profile-links">
-      {% include portfolio-links.html links=profile.links %}
+<div class="home-overview">
+  <div class="home-profile">
+    <h1 class="page-title profile-name">{{ display_name | escape }} <span class="profile-secondary-name">{{ secondary_name | escape }}</span></h1>
+    <img class="profile-photo" src="{{ profile.photo.src | relative_url }}" width="206" height="206" alt="{{ display_name | escape }}">
+    <div class="profile-affiliations">
+      <p class="profile-institution">{{ profile.institution | escape }}</p>
+      <p class="profile-roles">
+        {%- for affiliation in affiliations -%}
+          <span>{{ affiliation | strip | escape }}</span>
+          {%- unless forloop.last -%}<span class="profile-role-separator{% if forloop.first %} profile-role-break{% endif %}" aria-hidden="true"> / </span>{%- endunless -%}
+        {%- endfor -%}
+      </p>
+    </div>
+    <p class="profile-bio">{{ profile.bio | escape }}</p>
+    <p class="profile-research" id="research">
+      <strong>{{ ui.research | escape }}</strong>
+      <a href="{{ research_page.url | relative_url }}#research">{{ profile.research_keywords | join: ' / ' | escape }}</a>
+    </p>
+    <div class="profile-contact">
+      <span>Email: {% include profile-fact-value.html fact=email %}</span>
+      {% include text-links.html links=profile.links %}
     </div>
   </div>
 
-  <img class="profile-photo" src="{{ profile.photo.src | relative_url }}" width="{{ profile.photo.width }}" alt="{{ display_name | escape }}">
-</div>
-
-{%- comment -%}
-  Language Globe: _data/language_globe.json（scripts/generate_language_globe.py が TF-IDF から生成）を
-  assets/js/language-globe.js が Canvas 上の球体として描く。
-  JS が無い環境ではワードクラウド画像を、Canvas が使えない環境では語の一覧を代わりに表示する。
-{%- endcomment -%}
-{%- assign globe_ui = ui.globe -%}
-{%- assign products_page = site.pages | where: 'translation_key', 'products' | where: 'lang', language | first -%}
-<figure class="language-globe" data-language-globe data-products-url="{{ products_page.url | relative_url }}">
-  <div class="language-globe-stage" data-language-globe-stage hidden>
-    <canvas tabindex="0" role="img" aria-label="{{ globe_ui.label | escape }}"></canvas>
-    {%- comment -%} 選択中の語の情報（読み上げ専用）。JS が書き込む {%- endcomment %}
-    <p class="language-globe-info" data-language-globe-info aria-live="polite"></p>
+  <div class="overview-grid">
+    <section class="overview-publications" id="publications">
+      {% assign research_url = research_page.url | relative_url %}
+      {% include home-section-heading.html title=home_data.publications.title url=research_url %}
+      {% include publication-groups.html publications=home_data.publications overview=true %}
+    </section>
+    <section class="overview-hackathons" id="hackathons">
+      {% include home-section-heading.html title=ui.hackathons url=hackathons_url %}
+      {% include activity-overview.html items=winners %}
+    </section>
+    <section class="overview-activities" id="activities">
+      {% include home-section-heading.html title=ui.activities url=activities_url %}
+      <h3 id="internships">{{ internships.title | escape }}</h3>
+      {% include activity-overview.html items=internships.items %}
+      <h3 id="organizing">{{ organizing.title | escape }}</h3>
+      {% include activity-overview.html items=organizing.items %}
+      <ul class="overview-shortcuts">
+        <li><a href="{{ hackathons_url }}">{{ ui.other_hackathons | escape }} <span aria-hidden="true">→</span></a></li>
+        <li id="oss"><a href="{{ activities_url }}#oss">{{ ui.oss.title | escape }} <span aria-hidden="true">→</span></a></li>
+        <li id="events"><a href="{{ activities_url }}#events">{{ events.title | escape }} <span aria-hidden="true">→</span></a></li>
+        {% if events.attendance.size > 0 %}
+        <li id="attendance"><a href="{{ activities_url }}#attendance">{{ ui.conference_attendance | escape }} <span aria-hidden="true">→</span></a></li>
+        {% endif %}
+      </ul>
+    </section>
+    <section class="overview-achievements" id="achievements">
+      {% include home-section-heading.html title=achievements.title %}
+      {% include activity-overview.html items=achievements.items %}
+    </section>
   </div>
-
-  {%- comment -%} スクリーンリーダー向けの一覧。Canvas が使えないときは、これがそのまま表示される {%- endcomment %}
-  <ul class="language-globe-terms" aria-label="{{ globe_ui.terms | escape }}">
-    {%- for item in site.data.language_globe.terms limit: 40 %}
-    <li style="--scale: {{ item.scale }}">{{ item.term | escape }}</li>
-    {%- endfor %}
-  </ul>
-
-  <noscript>
-    <img
-      src="{{ '/assets/images/wordcloud/tfidf-wordcloud.png' | relative_url }}"
-      alt="{{ ui.wordcloud_alt | escape }}"
-      width="1600"
-      height="700"
-    >
-  </noscript>
-
-  <script type="application/json" data-language-globe-data>{"labels":{{ globe_ui | jsonify | replace: "</", "<\/" }},"terms":{{ site.data.language_globe.terms | jsonify | replace: "</", "<\/" }}}</script>
-</figure>
-{%- assign asset_version = site.time | date: "%s" %}
-<script defer src="{{ '/assets/js/language-globe.js' | relative_url }}?v={{ asset_version }}"></script>
-
-<section data-collapsible-section aria-labelledby="publications">
-{% include section-heading.html id='publications' title=publications.title %}
-<div id="publications-content">
-{%- for group in publications.groups %}
-<h3 class="portfolio-subsection-title">{{ group.title | escape }}</h3>
-<ul class="portfolio-list">
-  {%- for item in group.items %}
-  <li>
-    <span class="portfolio-item-title">{{ item.title | escape }}</span><br>
-    {% for author in item.authors -%}
-      {%- if profile.author_names contains author -%}<u>{{ author | escape }}</u>{%- else -%}{{ author | escape }}{%- endif -%},
-    {% endfor -%}
-    {{ item.venue | escape }}
-    {%- if item.award %}, <span class="award">{{ item.award | escape }}</span>{% endif %}
-    {% include portfolio-links.html links=item.links %}
-    {% include portfolio-stats.html stats=item.stats %}
-  </li>
-  {%- endfor %}
-</ul>
-{%- endfor %}
 </div>
-</section>
-
-{%- assign tech_events = home_data.activities | where: 'id', 'events' | first %}
-{%- for section in home_data.activities %}
-{% if section.id == 'events' %}{% continue %}{% endif %}
-{% capture fallback_section_id %}activity-{{ forloop.index }}{% endcapture %}
-{% assign section_id = section.id | default: fallback_section_id %}
-<section data-collapsible-section aria-labelledby="{{ section_id | escape }}">
-{% include section-heading.html id=section_id title=section.title %}
-<div id="{{ section_id | escape }}-content">
-{%- if section.id == 'hackathons' %}
-  {%- assign awarded_items = section.items | where_exp: 'item', 'item.award' %}
-  {%- assign other_items = section.items | where_exp: 'item', 'item.award == nil' %}
-  {% include activity-groups.html items=awarded_items %}
-  <details class="activity-disclosure">
-    <summary>{{ ui.other_hackathons | escape }}</summary>
-    {% include activity-groups.html items=other_items %}
-  </details>
-  {% include oss.html %}
-  {%- if tech_events %}
-  <details class="activity-disclosure">
-    <summary id="events">{{ tech_events.title | escape }}</summary>
-    {% include activity-list.html items=tech_events.items %}
-  </details>
-  {%- if tech_events.attendance %}
-  <details class="activity-disclosure">
-    <summary>{{ ui.conference_attendance | escape }}</summary>
-    {% include activity-list.html items=tech_events.attendance %}
-  </details>
-  {%- endif %}
-  {%- endif %}
-{%- elsif section.grouped %}
-  {% include activity-groups.html items=section.items %}
-{%- else %}
-{% include activity-list.html items=section.items %}
-{%- endif %}
-</div>
-</section>
-{%- endfor %}

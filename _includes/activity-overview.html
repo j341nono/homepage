@@ -1,0 +1,21 @@
+<ul class="record-list">
+  {%- for item in include.items %}
+  {%- assign period = item.short_period | default: item.period -%}
+  {%- assign description = item.short_description | default: item.description -%}
+  <li class="record">
+    <p class="record-title">{{ item.short_title | default: item.title | escape }}</p>
+    {% if period or description %}
+      <p class="record-meta">
+        {%- if item.role -%}{{ item.role | escape }}
+        {%- elsif description -%}{{ description | escape }}{%- endif -%}
+        {%- if period -%}{% if item.role or description %}{{ ' · ' }}{% endif %}{{ period | escape }}{%- endif -%}
+      </p>
+    {% endif %}
+    {% if item.award %}
+      <p class="record-note">{{ item.short_award | default: item.award | escape }}</p>
+    {% elsif item.role and description %}
+      <p class="record-note">{{ description | escape }}</p>
+    {% endif %}
+  </li>
+  {%- endfor %}
+</ul>

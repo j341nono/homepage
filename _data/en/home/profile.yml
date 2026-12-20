@@ -2,6 +2,8 @@
 ---
 name: 野々村 奏
 name_en: Kanade Nonomura
+institution: Ehime University, Graduate School of Science and Engineering
+
 author_names:
 - 野々村 奏
 - Kanade Nonomura
@@ -9,7 +11,8 @@ facts:
 - label: Affiliation
   list: true
   value: |-
-    First-year master’s student, Natural Language Processing Laboratory, Mathematical and Computer Science Program, Graduate School of Science and Engineering, Ehime University
+    Ehime University, Graduate School of Science and Engineering
+    First-year master’s student, Natural Language Processing Laboratory, Mathematical and Computer Science Program
     Kaggle Dojo — 3rd Cohort
     ASPIRE Organizing Team
 - label: Email

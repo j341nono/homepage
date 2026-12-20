@@ -1,0 +1,54 @@
+{%- assign language = page.lang -%}
+{%- assign ui = site.data.locales[language] -%}
+{%- assign home_data = site.data.home -%}
+{%- if language == 'en' -%}{%- assign home_data = site.data.en.home -%}{%- endif -%}
+{%- assign sections = home_data.activities -%}
+{%- assign internships = sections | where: 'id', 'internships' -%}
+{%- assign sections = sections | where_exp: 'section', "section.id != 'internships'" -%}
+{%- assign sections = internships | concat: sections -%}
+{%- capture sidebar_links -%}
+  {%- for section in sections -%}
+    {%- if section.id == 'events' and site.data.oss.projects.size > 0 -%}
+    <li><a href="#oss">{{ ui.oss.title | escape }}</a></li>
+    {%- endif -%}
+    <li><a href="#{{ section.id | default: section.title | slugify }}">{{ section.title | escape }}</a></li>
+    {%- if section.attendance.size > 0 -%}
+    <li><a href="#attendance">{{ ui.conference_attendance | escape }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="detail-page activities-page">
+  {% include page-intro.html lead=ui.activities_lead %}
+  <div class="detail-layout">
+    <nav class="detail-sidebar" aria-label="{{ ui.on_this_page | escape }}">
+      <div class="sidebar-group">
+        <p class="sidebar-title">{{ ui.activity_index | escape }}</p>
+        <ul>{{ sidebar_links }}</ul>
+      </div>
+      <a class="sidebar-external" href="https://github.com/{{ site.github_username }}">GitHub</a>
+    </nav>
+
+    <div class="detail-content">
+      {% for section in sections %}
+        {% if section.id == 'events' and site.data.oss.projects.size > 0 %}
+        {% include oss.html %}
+        {% endif %}
+        <section class="detail-section" id="{{ section.id | default: section.title | slugify }}">
+          <h2 class="section-title">{{ section.title | escape }}</h2>
+          {% if section.grouped %}
+            {% include activity-groups.html items=section.items %}
+          {% else %}
+            {% include activity-list.html items=section.items %}
+          {% endif %}
+        </section>
+        {% if section.attendance.size > 0 %}
+        <section class="detail-section" id="attendance">
+          <h2 class="section-title">{{ ui.conference_attendance | escape }}</h2>
+          {% include activity-list.html items=section.attendance %}
+        </section>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

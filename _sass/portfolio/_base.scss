@@ -1,73 +1,35 @@
-// ==================================================
-// 全体
-// ==================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--site-header-height, 76px) + 16px);
+}
+
 body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--page-bg);
   color: var(--text);
+  font: 500 16px/1.625 var(--font-sans);
 }
 
-body,
-.site-nav,
-button,
-input,
-textarea,
-select {
-  font-family: var(--font-sans);
-  font-weight: 700;
-}
-
-.page-title,
-.portfolio-section-title {
-  font-family: var(--font-heading);
-  font-weight: 400;
-}
-
-code,
-pre,
-kbd,
-samp {
-  font-family: var(--font-mono);
+h1, h2, h3, p, ul {
+  margin: 0;
 }
 
 a,
 a:visited {
   color: var(--link);
+  text-decoration: none;
 }
 
 a:hover {
-  color: var(--link-hover);
-}
-
-// Home と Products の外部リンクで、アイコンと表示名の配置を統一する。
-.portfolio-link-item {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.portfolio-link {
-  display: inline-flex;
-  align-items: baseline;
-  vertical-align: baseline;
-  gap: 0.3em;
-  white-space: nowrap;
-}
-
-.portfolio-link-icon {
-  display: block;
-  align-self: center;
-  flex: 0 0 auto;
-  width: 1em;
-  height: 1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.portfolio-link-icon-brand {
-  fill: currentColor;
-  stroke: none;
+  text-decoration: underline;
 }
 
 :focus-visible {
@@ -75,85 +37,67 @@ a:hover {
   outline-offset: 3px;
 }
 
-.page-content {
-  padding: 48px 0 72px;
-}
-
 .no-select {
   user-select: none;
-  cursor: default;
-  text-decoration: none !important;
-  color: inherit !important;
 }
 
 .award {
   color: var(--award);
   font-weight: 700;
+
+  a { color: inherit; }
 }
 
-:root[data-theme="dark"] pre,
-:root[data-theme="dark"] code {
-  border-color: var(--border);
-  background: var(--tag-bg);
+.wrapper {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
 }
 
-// ==================================================
-// ページ見出し（Home / Products 共通）
-// ==================================================
-.page-intro {
-  margin-bottom: 48px;
+.page-content {
+  flex: 1;
+}
+
+.page-title,
+.section-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
 }
 
 .page-title {
-  margin: 0 0 16px;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  line-height: 1.3;
-  letter-spacing: 0.02em;
+  font-size: 42px;
+  line-height: 60px;
 }
 
-.page-title-sub {
+.section-title {
+  font-size: 27px;
+  line-height: 38px;
+}
+
+.text-links {
+  font-weight: 700;
+
+  a { white-space: nowrap; }
+}
+
+.link-separator {
   display: inline-block;
-  margin-left: 0.2em;
-  color: var(--muted);
-  font-size: 0.5em;
-  letter-spacing: 0;
-}
-
-.page-lead {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
-// ==================================================
-// ヘッダー
-// ==================================================
-// ヘッダー・フッターは、本文の広い Products ページに合わせて全ページ共通で広げる
-.site-header .wrapper,
-.site-footer .wrapper {
-  max-width: calc(1200px - (30px * 2));
+  margin-inline: 0.55em;
+  color: var(--link);
 }
 
 .site-header {
-  border-top: 0;
-  border-bottom-color: var(--border);
+  border-bottom: 1px solid var(--border);
 
   .wrapper {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    min-height: 75px;
     gap: 16px;
-    min-height: 56px;
-
-    // minima の clearfix 用疑似要素が flex の子要素として余白を作るため消す
-    &::after {
-      content: none;
-    }
   }
 }
 
-// sticky keeps the header's space in the document, so showing it never shifts text.
+// sticky keeps the header's space in the document when it briefly leaves view.
 .site-header.is-scroll-aware {
   position: sticky;
   top: 0;
@@ -161,61 +105,80 @@ a:hover {
   background: var(--page-bg);
   transition: transform 220ms ease;
 
-  &.is-scroll-hidden {
-    transform: translateY(-100%);
-  }
+  &.is-scroll-hidden { transform: translateY(-100%); }
 }
 
-// Keep section headings clear of the header when following in-page links.
-html {
-  scroll-padding-top: calc(var(--site-header-height, 57px) + 16px);
+.site-brand,
+.footer-name {
+  color: var(--text) !important;
+  font-family: var(--font-heading);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-header.is-scroll-aware {
-    transition: none;
-  }
+.site-brand {
+  font-size: 20px;
+  line-height: 30px;
+  white-space: nowrap;
 }
 
-.site-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
-}
-
+.site-header-actions,
+.site-nav .trigger,
 .header-preferences {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-left: 20px;
-  border-left: 1px solid var(--border);
+}
+
+.site-header-actions {
+  gap: 40px;
+}
+
+.site-nav .trigger {
+  gap: 27px;
+}
+
+.site-nav .page-link {
+  position: relative;
+  display: block;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+
+  &.is-current {
+    color: var(--link);
+
+    &::after {
+      position: absolute;
+      inset-inline: 0;
+      bottom: -8px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+  }
+}
+
+.header-preferences {
+  gap: 43px;
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--border);
 }
 
 .language-switch {
   position: relative;
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 24px;
 
   summary {
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-height: 34px;
-    padding: 0 8px;
-    border-radius: 8px;
+    gap: 4px;
     color: var(--muted);
     cursor: pointer;
     list-style: none;
 
-    &::-webkit-details-marker {
-      display: none;
-    }
+    &::-webkit-details-marker { display: none; }
 
-    &:hover {
-      background: var(--tag-bg);
-      color: var(--text);
-    }
+    &:hover { color: var(--text); }
   }
 
   svg {
@@ -235,153 +198,146 @@ html {
   min-width: 130px;
   padding: 6px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--page-bg);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 
   a {
     display: block;
     padding: 8px 12px;
-    border-radius: 6px;
+    border-radius: 4px;
     color: var(--muted);
 
-    &:hover {
-      background: var(--tag-bg);
-      color: var(--text);
-      text-decoration: none;
-    }
-
+    &:hover,
     &[aria-current="true"] {
       background: var(--tag-bg);
       color: var(--text);
-      font-weight: 700;
     }
-  }
-}
-
-.site-nav {
-  float: none;
-  line-height: 1.4;
-
-  .trigger {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .page-link,
-  .page-link:visited {
-    color: var(--text);
-  }
-
-  .page-link:not(:last-child) {
-    margin-right: 0;
-  }
-
-  .page-link.is-current {
-    padding-bottom: 4px;
-    border-bottom: 2px solid var(--link);
-    font-weight: 700;
   }
 }
 
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-grid;
+  place-items: center;
   flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
+  width: 24px;
+  height: 28px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 0;
+  border-radius: 4px;
   background: transparent;
   color: var(--text);
   cursor: pointer;
 
-  &:hover {
-    background: var(--tag-bg);
-  }
+  &:hover { background: var(--tag-bg); }
 
   svg {
-    display: block;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .theme-icon-dark {
-    display: none;
-  }
+  .theme-icon-dark { display: none; }
 }
 
 :root[data-theme="dark"] .theme-toggle {
-  .theme-icon-light {
-    display: none;
-  }
-
-  .theme-icon-dark {
-    display: block;
-  }
+  .theme-icon-light { display: none; }
+  .theme-icon-dark { display: block; }
 }
 
-// ==================================================
-// フッター
-// ==================================================
 .site-footer {
-  border-top-color: var(--border);
+  border-top: 1px solid var(--border);
+
+  .wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 111px;
+    padding: 31px 56px 28px 0;
+  }
+
+  .text-links {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 21px;
+  }
 }
 
-.footer-col-wrapper,
-blockquote {
+.footer-name {
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.footer-email {
+  margin-top: 3px;
   color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
 }
 
-.svg-icon {
-  fill: var(--muted);
+@media (max-width: 900px) {
+  .site-header-actions { gap: 22px; }
+  .site-nav .trigger { gap: 16px; }
+  .header-preferences { gap: 14px; padding-inline-start: 14px; }
 }
 
-// ==================================================
-// スマートフォン
-// ==================================================
-@media screen and (max-width: 600px) {
-  .page-content {
-    padding: 28px 0 48px;
+@media (max-width: 740px) {
+  .wrapper { width: calc(100% - 40px); }
+
+  .page-title { font-size: 30px; line-height: 44px; }
+  .section-title { font-size: 20px; line-height: 32px; }
+
+  .site-header {
+    .wrapper {
+      width: calc(100% - 32px);
+      min-height: 55px;
+      justify-content: center;
+    }
+
+    .site-brand { display: none; }
+    .site-header-actions { width: 100%; justify-content: space-between; gap: 6px; }
+    .site-nav .trigger { gap: clamp(6px, 3.3vw, 13px); }
+    .site-nav .page-link {
+      font-size: 14px;
+      line-height: 24px;
+
+      &.is-current::after { bottom: -13px; }
+    }
+
+    .header-preferences { gap: clamp(4px, 3vw, 14px); padding: 0; border: 0; }
+    .language-switch { font-size: 12px; line-height: 20px; }
+    .language-switch summary { min-height: 32px; gap: 2px; }
+    .theme-toggle { width: 26px; height: 32px; }
   }
 
-  .page-intro {
-    margin-bottom: 32px;
-  }
-
-  .site-header-actions,
-  .site-nav .trigger {
-    gap: 14px;
-  }
-
-  .header-preferences {
-    gap: 6px;
-    padding-left: 14px;
-  }
-
-  // minima のハンバーガーメニュー用スタイルを打ち消す
-  .site-nav {
-    position: static;
+  .site-footer {
     border: 0;
-    border-radius: 0;
-    background: transparent;
-    text-align: left;
+    padding-top: 24px;
 
-    .page-link,
-    .page-link:not(:last-child) {
-      display: inline-block;
-      margin: 0;
-      padding: 0;
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 0;
+      padding: 7px 0 30px;
+      border-top: 1px solid var(--border);
     }
 
-    .page-link.is-current {
-      padding-bottom: 4px;
-    }
+    .text-links { margin: 0; }
   }
+
+  .footer-name { font-size: 16px; }
+  .footer-email { margin-top: 7px; font-size: 13px; }
+}
+
+@media (max-width: 360px) {
+  .site-header .wrapper { width: calc(100% - 24px); }
+  .site-header .site-nav .trigger { gap: 7px; }
+  .site-header .site-nav .page-link { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header.is-scroll-aware { transition: none; }
 }

@@ -1,141 +1,82 @@
-{%- assign language = page.lang | default: site.lang -%}
+{%- assign language = page.lang -%}
 {%- assign ui = site.data.locales[language] -%}
-{%- comment -%}
-  日本語は _data/products.yml、英語は _data/en/products.yml に書く。
-  件数・制作年の範囲・カテゴリのボタンは、データから自動で作られる。
-{%- endcomment -%}
 {%- assign products = site.data.products -%}
-{%- if language == 'en' -%}
-  {%- assign products = site.data.en.products -%}
-{%- endif -%}
-{%- assign years = "" | split: "" -%}
-{%- assign categories = "" | split: "" -%}
+{%- if language == 'en' -%}{%- assign products = site.data.en.products -%}{%- endif -%}
+{%- assign years = '' | split: '' -%}
 {%- for product in products -%}
-  {%- assign year = product.period | slice: 0, 4 -%}
-  {%- assign years = years | push: year -%}
-  {%- if product.categories -%}
-    {%- assign categories = categories | concat: product.categories -%}
+  {%- if product.period -%}
+    {%- assign year = product.period | slice: 0, 4 -%}
+    {%- assign years = years | push: year -%}
   {%- endif -%}
 {%- endfor -%}
 {%- assign years = years | uniq | sort -%}
-{%- assign categories = categories | uniq | sort_natural -%}
+{%- capture lead -%}
+  {{ ui.projects }} / {{ products.size }}{{ ui.project_count_suffix }}
+  {%- if years.size > 0 %} / {{ years.first }}{% if years.size > 1 %}–{{ years.last }}{% endif %}{% endif -%}
+{%- endcapture -%}
 
-<div class="products-page">
-  <div class="products-backdrop" aria-hidden="true">PRODUCTS</div>
-
-  <header class="page-intro products-intro">
-    <div class="products-intro-text">
-      <h1 class="page-title">Products</h1>
-      <p class="page-lead">{{ ui.products_lead | escape }}</p>
-    </div>
-    <p class="products-summary">
-      <span class="products-summary-count"><strong>{{ products.size }}</strong> {% if products.size == 1 %}Product{% else %}Products{% endif %}</span>
-      {%- if years.size > 0 %}
-      <span>{{ years.first }}{% if years.size > 1 %} — {{ years.last }}{% endif %}</span>
-      {%- endif %}
-    </p>
-  </header>
-
-  {% if categories.size > 0 %}
-  <div class="products-filter" role="group" aria-label="{{ ui.filter | escape }}" data-products-filter hidden>
-    <button type="button" data-filter="all" aria-pressed="true">All<span class="products-filter-count">{{ products.size }}</span></button>
-    {%- for category in categories %}
-    {%- assign category_size = products | where: "categories", category | size %}
-    <button type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}<span class="products-filter-count">{{ category_size }}</span></button>
-    {%- endfor %}
-  </div>
-  {% endif %}
-
-  <div class="products-grid">
-    {% for product in products %}
-    {%- comment -%} 作品紹介・デモ・ストア・コードの順に、カードの代表リンクを選ぶ。 {%- endcomment -%}
-    {%- assign primary_link = product.links | first -%}
-    {%- assign primary_labels = 'ProtoPedia|デモ|Demo|Chrome Web Store|Store|GitHub' | split: '|' -%}
-    {%- for label in primary_labels -%}
-      {%- assign candidate = product.links | where: 'label', label | first -%}
-      {%- if candidate -%}
-        {%- assign primary_link = candidate -%}
-        {%- break -%}
-      {%- endif -%}
-    {%- endfor %}
-    <article class="products-card{% if primary_link %} has-primary-link{% endif %}" aria-labelledby="product-{{ forloop.index }}" data-categories="{{ product.categories | join: '|' | escape }}">
-      {% if product.image %}
-      {%- comment -%} 16:9（約 1.78）から大きく外れる画像（約 1.51 未満・2.04 超）は、切り抜かずに全体を収める {%- endcomment -%}
-      {%- assign image_fit = product.image.fit -%}
-      {%- unless image_fit -%}
-        {%- assign image_width = product.image.width | times: 100 -%}
-        {%- assign image_min_width = product.image.height | times: 151 -%}
-        {%- assign image_max_width = product.image.height | times: 204 -%}
-        {%- if image_width < image_min_width or image_width > image_max_width -%}
-          {%- assign image_fit = "contain" -%}
-        {%- endif -%}
-      {%- endunless %}
-      <div class="products-card-thumb{% if image_fit == "contain" %} is-contain{% endif %}">
-        <img src="{{ product.image.src | relative_url }}" alt="{{ product.image.alt | escape }}" width="{{ product.image.width }}" height="{{ product.image.height }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} decoding="async">
+<div class="detail-page projects-page">
+  {% include page-intro.html lead=lead %}
+  <div class="detail-layout">
+    <nav class="detail-sidebar" aria-label="{{ ui.on_this_page | escape }}">
+      <div class="sidebar-group">
+        <a class="sidebar-title" href="#projects">{{ ui.projects | escape }}</a>
+        <ul>
+          {% for product in products %}
+          <li><a href="#product-{{ forloop.index }}">{{ product.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
       </div>
-      {% endif %}
+      <a class="sidebar-external" href="https://github.com/{{ site.github_username }}">GitHub</a>
+    </nav>
 
-      <div class="products-card-body">
-        <div class="products-card-header">
-          <h2 id="product-{{ forloop.index }}">{% if primary_link %}<a class="products-card-primary-link" href="{{ primary_link.url | escape }}" aria-label="{{ product.title | escape }} — {{ primary_link.label | escape }}" title="{{ product.title | escape }} — {{ primary_link.label | escape }}">{{ product.title | escape }}</a>{% else %}{{ product.title | escape }}{% endif %}</h2>
-          {% if product.period %}<p class="products-card-period">{{ product.period | escape }}</p>{% endif %}
-        </div>
-
-        {% if product.description %}
-        <p class="products-card-description">{{ product.description | escape }}</p>
-        {% endif %}
-
-        {% if product.event or product.role or product.achievements %}
-        <div class="products-card-context">
-          {% if product.event or product.role %}
-          <p class="products-card-event">
-            {%- if product.event -%}
-              <span>
-              {%- if product.event.url -%}
-              <a href="{{ product.event.url | escape }}">{{ product.event.name | escape }}</a>
-              {%- else -%}
-              {{ product.event.name | default: product.event | escape }}
-              {%- endif -%}
-              </span>
-            {%- endif -%}
-            {%- if product.role -%}<span>{{ product.role | escape }}</span>{%- endif -%}
+    <section class="detail-content detail-section" id="projects">
+      <h2 class="section-title">{{ ui.projects | escape }}</h2>
+      <ul class="record-list project-list">
+        {% for product in products %}
+        <li class="record" id="product-{{ forloop.index }}">
+          <header class="project-heading">
+            <h3 class="record-title">{{ product.title | escape }}</h3>
+            {% if product.period or product.role %}
+            <p class="record-meta">
+              {{- product.period | escape -}}
+              {%- if product.period and product.role %} / {% endif -%}
+              {{- product.role | escape -}}
+            </p>
+            {% endif %}
+          </header>
+          {% if product.description %}<p>{{ product.description | escape }}</p>{% endif %}
+          {% if product.event %}
+          <p class="project-event">
+            {% if product.event.url %}
+            <a href="{{ product.event.url | escape }}">{{ product.event.name | escape }}</a>
+            {% else %}
+            {{ product.event.name | default: product.event | escape }}
+            {% endif %}
           </p>
           {% endif %}
-          {% if product.achievements %}
-          <ul class="products-card-achievements" aria-label="{{ ui.awards | escape }}">
+          {% if product.achievements.size > 0 %}
+          <ul class="project-awards" aria-label="{{ ui.awards | escape }}">
             {% for achievement in product.achievements %}
             <li class="award">
-              {%- if achievement.url -%}
+              {% if achievement.url %}
               <a href="{{ achievement.url | escape }}">{{ achievement.label | escape }}</a>
-              {%- else -%}
+              {% else %}
               {{ achievement.label | default: achievement | escape }}
-              {%- endif -%}
+              {% endif %}
             </li>
             {% endfor %}
           </ul>
           {% endif %}
-        </div>
-        {% endif %}
-
-        {% if product.tags %}
-        <ul class="products-tags" aria-label="{{ ui.technologies | escape }}">
-          {% for tag in product.tags %}
-          <li>{{ tag | escape }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-
-        {% if product.links %}
-        <ul class="products-links" aria-label="{{ ui.related_links | escape }}">
-          {% for link in product.links %}
-          <li>
-            {% include portfolio-link.html link=link %}
-          </li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-      </div>
-    </article>
-    {% endfor %}
+          {% if product.tags.size > 0 %}
+          <p class="project-technologies">{{ ui.technologies | escape }} <span>{{ product.tags | join: ' · ' | escape }}</span></p>
+          {% endif %}
+          {% if product.links.size > 0 %}
+          <p class="record-links">{% include text-links.html links=product.links %}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
   </div>
 </div>
