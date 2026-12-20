@@ -2,12 +2,12 @@
 
 ## Languages
 
-Japanese pages are served at `/` and `/products/`; English pages at `/en/` and
-`/en/products/` (all relative to the configured `baseurl`). The header switches
-between the corresponding pages without JavaScript. Navigation stays in the
-selected language.
+Japanese pages are served at `/`, `/research/`, `/projects/`, and
+`/activities/`, relative to the configured `baseurl`. English pages use the
+same paths under `/en/`. The header switches between corresponding pages
+without JavaScript. The previous `/products/` and `/en/products/` URLs
+redirect to Projects in the same language.
 
-Both languages use `_includes/home.html` and `_includes/products.html`.
 When updating content, update both sets of data:
 
 | Content | Japanese | English |
@@ -16,9 +16,9 @@ When updating content, update both sets of data:
 | Products | `_data/products.yml` | `_data/en/products.yml` |
 | Interface labels | `_data/locales.yml` → `ja` | `_data/locales.yml` → `en` |
 
-Images and external links are shared. The Language Globe and the word cloud use
-the Japanese source data in both languages. English translations of Japanese publication titles are
-provided for readability; the linked papers remain in their original language.
+Images and external links are shared. English translations of Japanese
+publication titles are provided for readability. The linked papers remain
+in their original language.
 Product periods begin with the four-digit year to support the year summary.
 
 New translated page pairs need matching `translation_key` values and their own
@@ -29,30 +29,30 @@ bundle exec jekyll serve
 # Open http://localhost:4000/homepage/ and http://localhost:4000/homepage/en/
 ```
 
-## Collapsible Home sections
+## Home overview
 
-Home sections have independent heading buttons. The hackathon section shows
-entries with an `award` first, followed by separate disclosures for other
-competitions, OSS contributions, Tech Events, and conference attendance.
-Each starts closed. Hash links and Language Globe links open their destination.
+Home shows short publication citations and highlights from the activity
+records. Use `short_venue` for a compact citation and the optional
+`short_title`, `short_description`, `short_period`, and `short_award` fields
+when an activity needs shorter wording. Hackathons with an `award` appear
+on Home. Research and Activities show the full records.
 
-Conference attendance is stored separately in the Tech Events section's
-`attendance` list in both activity data files. Home displays it in a native
-disclosure that starts closed, including without JavaScript.
+Conference attendance is stored in the Tech Events section's `attendance`
+list in both activity data files. It has its own section on Activities.
 
 ## OSS contributions
 
-Both homepages render `_includes/oss.html` from the shared `_data/oss.yml`.
-The section follows Hackathons & Contests and uses the existing portfolio list
-styles. Projects appear in data order without contribution categories.
+Both Activities pages render `_includes/oss.html` from the shared
+`_data/oss.yml`. Projects appear in data order between Hackathons & Contests
+and Tech Events.
 Japanese and English summaries and item titles live together in this file.
 Interface labels are under `oss` in `_data/locales.yml`.
 
 Add contributions to `items` with `type: issue` or `type: pr`, `number`,
 `status: open`, `merged`, or `closed`, and translated `title` values. Keep the
 original GitHub title in `github_title` for link tooltips. Counts and GitHub
-links are derived from these items; projects with multiple items use a
-disclosure list for their issues and PRs. Repository links use the shared
+links are derived from these items. The disclosure for each project lists
+all of its issues and PRs. Repository links use the shared
 `portfolio-links.html` include and each project’s `links` data.
 The Pages workflow refreshes stars, statuses, original GitHub titles, merge
 timestamps, and check dates before **every** production build. It runs on pushes
@@ -120,36 +120,16 @@ movement is instant. The old `/ascii/` URLs redirect to the Cosmos pages.
 
 ## Language Globe
 
-The top of the Home page shows the **Language Globe**: a rotatable sphere made of
-the TF-IDF terms described below. Size reflects each term's weight and colour the
-Home section it was weighted in. Hovering (or tapping) a term pushes nearby words
-aside, floats multilingual expressions and related concepts around it, and draws
-lines to the terms it co-occurs with. Clicking (or tapping again) jumps to the
-section the term came from. Clicking or tapping an empty spot sends a ripple
-across the globe that warps the words it passes.
+The Language Globe data and renderer are retained alongside the word cloud
+generator. The globe uses the same Japanese corpus and TF-IDF weights.
 
 | Part | File |
 | --- | --- |
 | Data generator | `scripts/generate_language_globe.py` → `_data/language_globe.json` |
-| Multilingual expressions / concepts (hand-curated) | `scripts/language_globe_lexicon.yml` |
-| Markup and inline data | `_includes/home.html` |
-| Rendering (Canvas 2D, no dependencies) | `assets/js/language-globe.js` |
-| Styles | `_sass/portfolio/_home.scss` |
+| Multilingual expressions and concepts | `scripts/language_globe_lexicon.yml` |
+| Renderer | `assets/js/language-globe.js` |
 
-The generator reuses `generate_wordcloud.py`'s corpus and weighting, so the globe
-always shows the same terms as the word cloud; it does not pick words itself.
-On top of the weights it records, for each term, the section that gave it its
-weight (used for the category colour and the link; activity sections need an
-`id:` in `_data/*/home/activities.yml`), other globe terms that appear in the same
-item, and entries from the lexicon. Terms that match a product title link to that
-product's card instead. Adding a lexicon entry only enriches the hover effect —
-it never adds a word to the globe. The generator prints the terms that have no
-entry yet.
-
-The globe respects `prefers-reduced-motion` (no auto-rotation, inertia, ripples,
-or spread animation), stops drawing while off-screen, and can be operated from the keyboard
-(Tab to the globe, ←/→ to choose a term, Enter to jump). Without JavaScript the
-word cloud image is shown instead; if Canvas is unavailable, the term list is.
+To regenerate the globe data locally, run the following command.
 
 ```sh
 .venv/bin/python scripts/generate_language_globe.py
@@ -179,5 +159,5 @@ curl --fail --location \
 ```
 
 The workflow downloads LINE Seed JP from the Google Fonts repository and uses
-the same font as the homepage. You can also set `WORDCLOUD_FONT_PATH` instead of
+it for the word cloud. You can also set `WORDCLOUD_FONT_PATH` instead of
 passing `--font`. LINE Seed JP is distributed under the SIL Open Font License 1.1.

@@ -7,6 +7,7 @@
 #   title:   論文タイトル
 #   authors: 著者のリスト。profile.yml の author_names に一致する名前には下線が付く
 #   venue:   会議名・ページ・年月など（書いたとおりに著者の後ろへ続く）
+#   short_venue: Homeに載せる短い会議名・開催地・年月。省略時は venue を表示する
 #   award:   受賞（赤字で表示。省略可）
 #   links:   [{ label: PDF, url: ... }]（省略可）
 #   stats:   採択率などのバッジ（省略可）

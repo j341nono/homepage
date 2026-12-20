@@ -41,7 +41,7 @@ Jekyllは既存のGemfile/Gemfile.lock（Jekyll 4.4系・minima・jekyll-feed）
 3. **Actions → Deploy Pages with fresh OSS metadata → Run workflow** で
    ブランチ **main** を選んで実行する。
 4. `build`・`deploy` の成功、Environment `github-pages` の公開URL、
-   `/homepage/` と `/homepage/en/` のStars・状態バッジを確認する。
+   `/homepage/activities/` と `/homepage/en/activities/` の Issue・PR 詳細を開き、Stars と状態バッジを確認する。
 
 追加Secret・PATは不要。標準の `GITHUB_TOKEN` を取得ステップだけに渡す。
 ビルドは `contents: read` と設定参照用の `pages: read`、デプロイは
