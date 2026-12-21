@@ -115,7 +115,7 @@
   span { margin-inline-start: 4px; }
 }
 
-.overview-activities h3 {
+.home-overview h3 {
   font: 700 17px/25px var(--font-sans);
   margin-bottom: 10px;
 }
@@ -131,7 +131,7 @@
   .record-links { font-size: inherit; line-height: inherit; }
 }
 
-.overview-publications .publication-group + .publication-group { margin-top: 24px; }
+.home-overview .record-group + .record-group { margin-top: 16px; }
 
 .overview-hackathons .record + .record,
 .overview-achievements .record + .record {

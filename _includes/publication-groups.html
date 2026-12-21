@@ -1,5 +1,5 @@
 {%- for group in include.publications.groups %}
-<section class="publication-group" id="{{ group.id | default: group.title | slugify }}" aria-labelledby="publication-group-{{ forloop.index }}">
+<section class="record-group" id="{{ group.id | default: group.title | slugify }}" aria-labelledby="publication-group-{{ forloop.index }}">
   <h3 id="publication-group-{{ forloop.index }}">{{ group.title | escape }}</h3>
   <ul class="record-list">
     {%- for item in group.items %}
