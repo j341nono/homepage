@@ -68,6 +68,20 @@
             {% endfor %}
           </ul>
           {% endif %}
+          {% if product.additional_events.size > 0 %}
+          <ul class="project-events">
+            {% for event in product.additional_events %}
+            <li class="project-event">
+              {% if event.url %}
+              <a href="{{ event.url | escape }}">{{ event.name | escape }}</a>
+              {% else %}
+              {{ event.name | escape }}
+              {% endif %}
+              {% if event.result %}<span class="record-meta"> — {{ event.result | escape }}</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
           {% if product.tags.size > 0 %}
           <p class="project-technologies">{{ ui.technologies | escape }} <span>{{ product.tags | join: ' · ' | escape }}</span></p>
           {% endif %}

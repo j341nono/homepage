@@ -215,7 +215,9 @@
 }
 
 .project-event { color: var(--link); font-size: 15px; line-height: 23px; }
+.project-events,
 .project-awards { list-style: none; padding: 0; }
+.project-events { display: grid; gap: 4px; }
 .project-technologies {
   color: var(--muted);
   font-size: 14px;

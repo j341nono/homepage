@@ -5,13 +5,20 @@
   role: Personal project
   description: A Chrome extension that arranges bookmarks as stars in space based
     on semantic similarity. Find pages intuitively through semantic search, constellation
-    creation, and spaceship exploration. Reached the finals of 技育展2026.
+    creation, and spaceship exploration.
   event:
     name: HACK SONIC 2026 Autumn
     url: https://www.dhw.co.jp/press-release/20260819_hacksonic5/
   achievements:
   - label: 2nd place among 11 entries selected through preliminary screening
     url: https://www.dhw.co.jp/press-release/20261013_hacksonic5_report/
+  additional_events:
+  - name: 技育展2026
+    url: https://geek.supporterz.jp/geekten/2026/
+    result: Advanced to the in-person finals
+  - name: HEROES LEAGUE 2026
+    url: https://protopedia.net/prototype/9933
+    result: Submitted
   categories:
   - AI
   - Browser Extension
@@ -23,8 +30,6 @@
   - WebAssembly
   - IndexedDB
   links:
-  - label: 技育展2026
-    url: https://geek.supporterz.jp/geekten/2026/
   - label: Site
     url: https://www.dhw.co.jp/press-release/20260819_hacksonic5/
   - label: Report
