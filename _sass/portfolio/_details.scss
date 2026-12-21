@@ -119,6 +119,14 @@
   line-height: 30px;
 }
 
+.publication-group h3 {
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border-inline-start: 3px solid var(--link);
+  background: var(--tag-bg);
+  font: 400 20px/30px var(--font-heading);
+}
+
 .record {
   display: grid;
   gap: 5px;
@@ -180,7 +188,6 @@
 .portfolio-stats { color: var(--muted); }
 
 .research-page {
-  .record-group h3 { margin-bottom: 15px; font-size: 22px; line-height: 32px; }
   .record { gap: 6px; }
   .record + .record { margin-top: 15px; padding-top: 15px; }
   .record-meta { font-size: 16px; line-height: 25px; }
@@ -249,12 +256,13 @@
     > .section-title { padding-bottom: 7px; }
   }
 
-  .record-group h3,
-  .research-page .record-group h3 {
+  .record-group h3 {
     font-size: 17px;
     line-height: 25px;
     margin-bottom: 11px;
   }
+
+  .publication-group h3 { font-size: 18px; line-height: 26px; }
 
   .record-title { font-size: 16px; line-height: 25px; }
   .record-meta, .research-page .record-meta { font-size: 14px; line-height: 22px; }
