@@ -69,10 +69,8 @@
   margin-top: 15px;
   font-weight: 700;
   line-height: 26px;
-}
 
-:root[data-theme="dark"] .profile-research a {
-  color: var(--muted);
+  > span { color: var(--muted); }
 }
 
 .profile-contact {
@@ -209,8 +207,6 @@
     font-size: 15px;
     font-weight: 500;
     line-height: 24px;
-
-    a { color: var(--muted); }
   }
 
   .profile-contact {

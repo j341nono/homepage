@@ -39,7 +39,7 @@
     <p class="profile-bio">{{ profile.bio | escape }}</p>
     <p class="profile-research" id="research">
       <strong>{{ ui.research | escape }}</strong>
-      <a href="{{ research_page.url | relative_url }}#research">{{ profile.research_keywords | join: ' / ' | escape }}</a>
+      <span>{{ profile.research_keywords | join: ' / ' | escape }}</span>
     </p>
     <div class="profile-contact">
       <span>Email: {% include profile-fact-value.html fact=email %}</span>
